@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ресурси — PsyDoc</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media(max-width:800px){ .resources-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:500px){ .resources-grid { grid-template-columns: 1fr; } }
+.resource-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.resource-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+}
+.resource-icon { font-size: 2.5rem; margin-bottom: 16px; }
+.resource-title { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 8px; }
+.resource-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px; }
+.resource-meta { font-size: 0.7rem; color: var(--accent2); }
+.resource-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  margin-top: 12px;
+}
+.resource-badge.free { background: rgba(109,222,192,0.2); color: var(--accent2); }
+.resource-badge.premium { background: rgba(212,168,83,0.2); color: var(--gold); }
+
+.subscribe-box {
+  margin-top: 60px;
+  background: var(--surface2);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  border: 1px solid var(--border-accent);
+}
+.subscribe-form {
+  display: flex;
+  gap: 12px;
+  max-width: 400px;
+  margin: 20px auto 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.subscribe-form input {
+  flex: 2;
+  min-width: 200px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  color: var(--text);
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><span>◈</span> PsyDoc</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="diagnostics.html">Діагностика</a></li>
+    <li><a href="therapy.html">МАК-карти</a></li>
+    <li><a href="education.html">Освіта</a></li>
+    <li><a href="training.html">Тренування</a></li>
+    <li><a href="profile.html">👤 Профіль</a></li>
+    <li><a href="chat.html">🤖 AI-чат</a></li>
+    <li><a href="journal.html">📔 Щоденник</a></li>
+    <li><a href="book.html">📖 Книга</a></li>
+    <li><a href="blog.html">📝 Блог</a></li>
+    <li><a href="courses.html">🎓 Курси</a></li>
+    <li><a href="sessions.html">💬 Сесії</a></li>
+    <li><a href="resources.html" class="active">📚 Ресурси</a></li>
+    <li><a href="about.html">ℹ️ Про нас</a></li>
+    <li><a href="crisis.html" style="color:#ff5555;">🆘 Кризова</a></li>
+  </ul>
+  <div class="nav-right"><span>Доступів:</span><span class="nav-badge" id="nav-balance">0</span></div>
+</nav>
+
+<div class="page-wrap">
+<section class="section">
+<div class="container">
+
+  <div class="eyebrow gap-16">Бібліотека</div>
+  <h1 class="title gap-16">Ресурси та матеріали</h1>
+  <p class="lead gap-40">PDF-посібники, аудіо-медитації, робочі аркуші та вправи для самостійної роботи</p>
+
+  <div class="resources-grid" id="resources-grid"></div>
+
+  <div class="subscribe-box">
+    <h3 style="font-family: var(--font-display);">📬 Отримуйте нові матеріали</h3>
+    <p style="color: var(--text-muted); margin: 16px 0;">Підпишіться на розсилку — безкоштовні вправи, аудіо та чек-листи</p>
+    <div class="subscribe-form">
+      <input type="email" placeholder="Ваш email" id="subscribe-email">
+      <button class="btn btn-primary" onclick="subscribe()">Підписатись</button>
+    </div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<footer style="padding: 36px 40px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); font-size: 0.7rem;">
+  <p>© 2026 PsyDoc — Психологічна платформа Катерини Тарасової та Анастасії Кульчицької</p>
+  <p style="margin-top: 8px;">
+    📞 Катерина: <a href="tel:+380635110069" style="color: var(--accent2);">+38 063 511 0069</a> | 
+    📞 Анастасія: <a href="tel:+380682417264" style="color: var(--accent2);">+38 068 241 7264</a>
+  </p>
+  <p>
+    📷 <a href="https://instagram.com/x_psydoc_x" target="_blank" style="color: var(--accent2);">@x_psydoc_x</a> | 
+    📷 <a href="https://instagram.com/anactacijka" target="_blank" style="color: var(--accent2);">@anactacijka</a> | 
+    💬 Telegram: <a href="https://t.me/x_Psydoc_x" target="_blank" style="color: var(--accent2);">@x_Psydoc_x</a> / <a href="https://t.me/anactacijka" target="_blank" style="color: var(--accent2);">@anactacijka</a>
+  </p>
+  <p style="margin-top: 8px;">
+    <a href="offer.html" style="color: var(--accent);">Договір оферти</a> | 
+    <a href="privacy.html" style="color: var(--accent);">Політика конфіденційності</a> |
+    <a href="crisis.html" style="color: #ff5555;">🆘 Кризова допомога 24/7</a>
+  </p>
+</footer>
+
+<!-- MODAL ДЛЯ ОПЛАТИ PREMIUM -->
+<div class="overlay" id="payment-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('payment-modal')">×</button>
+    <div class="eyebrow gap-16">Premium доступ</div>
+    <div class="paywall-hook">"Розширені матеріали для глибокої роботи"</div>
+    <p style="color:var(--text-muted); margin:16px 0;">Доступ до всіх преміум-ресурсів: PDF-посібники, аудіо-медитації, робочі аркуші.</p>
+    <div class="paywall-btns">
+      <button class="pay-row featured" onclick="activatePremium(1)"><span>Premium на 30 днів</span><span class="pay-price">300 грн</span></button>
+      <button class="pay-row" onclick="activatePremium(3)"><span>Premium на 90 днів</span><span class="pay-price">750 грн</span></button>
+      <button class="pay-row gold" onclick="activatePremium(12)"><span>Premium на рік</span><span class="pay-price">2500 грн</span></button>
+    </div>
+    <p style="text-align:center; margin-top:16px; font-size:0.7rem;">⭐ Для ветеранів — знижка 20%</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+// ========== РЕСУРСИ ==========
+const RESOURCES = [
+  { icon: "📄", title: "Чек-лист самодопомоги при паніці", desc: "Покроковий алгоритм дій під час панічної атаки", type: "PDF", size: "1.2 MB", free: true, link: "#" },
+  { icon: "🎧", title: "Медитація заземлення", desc: "Аудіо-практика для повернення в \"тут і зараз\"", type: "Аудіо", duration: "12 хв", free: true, link: "#" },
+  { icon: "📝", title: "Щоденник автоматичних думок", desc: "Робочий аркуш для КПТ-роботи з тривогою", type: "PDF", size: "0.8 MB", free: false, link: "#" },
+  { icon: "🎧", title: "Дихальна гімнастика 4-7-8", desc: "Аудіо-супровід для дихальної техніки", type: "Аудіо", duration: "5 хв", free: true, link: "#" },
+  { icon: "📄", title: "Карта тригерів", desc: "Робочий аркуш для ідентифікації травматичних тригерів", type: "PDF", size: "0.6 MB", free: false, link: "#" },
+  { icon: "🎥", title: "Техніка «Безпечне місце»", desc: "Відео-інструкція для роботи з ПТСР та тривогою", type: "Відео", duration: "15 хв", free: true, link: "#" },
+  { icon: "📄", title: "План безпеки при суїцидальних думках", desc: "Важливий документ для кризових ситуацій", type: "PDF", size: "0.5 MB", free: false, link: "#" },
+  { icon: "🎧", title: "Медитація для сну", desc: "Заспокійлива аудіо-практика перед сном", type: "Аудіо", duration: "20 хв", free: true, link: "#" },
+  { icon: "📄", title: "Журнал когнітивних спотворень", desc: "Щоденник для відстеження пасток мислення", type: "PDF", size: "1.0 MB", free: false, link: "#" },
+  { icon: "📄", title: "Чек-лист вигорання для психологів", desc: "Профілактика професійного вигорання", type: "PDF", size: "0.7 MB", free: true, link: "#" },
+  { icon: "🎧", title: "Техніка «Внутрішня фортеця»", desc: "Аудіо-медитація для створення внутрішнього захисту", type: "Аудіо", duration: "25 хв", free: false, link: "#" },
+  { icon: "📄", title: "Протокол першої сесії з військовим", desc: "Готовий шаблон для роботи", type: "PDF", size: "0.4 MB", free: false, link: "#" }
+];
+
+// Стан Premium
+let isPremium = localStorage.getItem('resourcesPremium') === 'true';
+let premiumExpiry = localStorage.getItem('resourcesPremiumExpiry');
+
+function checkPremium() {
+  if (premiumExpiry && new Date() > new Date(premiumExpiry)) {
+    isPremium = false;
+    localStorage.setItem('resourcesPremium', 'false');
+    localStorage.removeItem('resourcesPremiumExpiry');
+  }
+  return isPremium;
+}
+
+function activatePremium(months) {
+  closeModal('payment-modal');
+  const amount = months === 1 ? 300 : months === 3 ? 750 : 2500;
+  if (!APP.hasAccess() && amount > 0) {
+    APP.addAccess(amount === 300 ? 2 : amount === 750 ? 5 : 15);
+  }
+  isPremium = true;
+  const expiry = new Date();
+  expiry.setMonth(expiry.getMonth() + months);
+  localStorage.setItem('resourcesPremium', 'true');
+  localStorage.setItem('resourcesPremiumExpiry', expiry.toISOString());
+  showToast(`✓ Premium активовано на ${months} міс.`);
+  renderResources();
+}
+
+function renderResources() {
+  const container = document.getElementById('resources-grid');
+  const premiumActive = checkPremium();
+  container.innerHTML = RESOURCES.map(r => `
+    <div class="resource-card" onclick="downloadResource('${r.title}', ${r.free})">
+      <div class="resource-icon">${r.icon}</div>
+      <div class="resource-title">${r.title}</div>
+      <p class="resource-desc">${r.desc}</p>
+      <div class="resource-meta">${r.type} · ${r.size || r.duration || ''}</div>
+      <span class="resource-badge ${r.free ? 'free' : 'premium'}">${r.free ? '✓ Безкоштовно' : '🔒 Premium'}</span>
+    </div>
+  `).join('');
+}
+
+function downloadResource(title, isFree) {
+  if (!isFree && !checkPremium()) {
+    openModal('payment-modal');
+    return;
+  }
+  showToast(`Завантаження "${title}" розпочнеться...`);
+}
+
+function subscribe() {
+  const email = document.getElementById('subscribe-email').value;
+  if (!email) { showToast('Введіть email'); return; }
+  let subscribers = JSON.parse(localStorage.getItem('subscribers') || '[]');
+  if (!subscribers.includes(email)) {
+    subscribers.push(email);
+    localStorage.setItem('subscribers', JSON.stringify(subscribers));
+  }
+  showToast('✓ Підписка оформлена! Перевірте пошту.');
+  document.getElementById('subscribe-email').value = '';
+}
+
+renderResources();
+</script>
+</body>
+</html>

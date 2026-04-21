@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Інтегративна психотерапія — Катерина Тарасова (PsyDoc)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.book-hero {
+  text-align: center;
+  padding: 48px 0 32px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+.book-hero h1 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+.book-hero .author {
+  font-size: 1rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 24px;
+}
+.book-hero .description {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.book-layout {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.book-cover-side {
+  flex: 1;
+  min-width: 250px;
+}
+.book-cover {
+  background: linear-gradient(135deg, #1a0a2e, #0d0d1a);
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+  border: 1px solid var(--border-accent);
+  position: relative;
+  overflow: hidden;
+}
+.book-cover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.book-cover-icon { font-size: 4rem; margin-bottom: 24px; }
+.book-cover-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 300; margin-bottom: 12px; }
+.book-cover-subtitle { font-size: 0.8rem; color: var(--accent2); margin-bottom: 30px; }
+.book-cover-author { font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 20px; margin-top: 20px; }
+.book-info-side { flex: 2; min-width: 280px; }
+.book-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.meta-item { text-align: center; }
+.meta-value { font-family: var(--font-display); font-size: 1.6rem; color: var(--accent); }
+.meta-label { font-size: 0.7rem; color: var(--text-dim); }
+.purchase-options { display: flex; gap: 16px; flex-wrap: wrap; margin: 24px 0; }
+
+.chapter-list { margin-top: 48px; }
+.chapter-group { margin-bottom: 32px; }
+.chapter-group-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--accent);
+  margin-bottom: 16px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.chapter-items { display: grid; gap: 8px; }
+.chapter-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chapter-item:hover { border-color: var(--border-accent); transform: translateX(4px); }
+.chapter-num { font-size: 0.7rem; color: var(--accent); }
+.chapter-name { font-size: 0.9rem; }
+.read-badge { font-size: 0.7rem; color: var(--accent2); }
+
+.reader-modal {
+  max-width: 800px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.reader-content { line-height: 1.8; color: var(--text-muted); }
+.reader-content h2 { font-family: var(--font-display); color: var(--accent); margin: 24px 0 12px; }
+.reader-content h3 { font-family: var(--font-display); color: var(--accent2); margin: 20px 0 10px; font-size: 1.2rem; }
+.reader-content p { margin-bottom: 16px; }
+.reader-content blockquote {
+  margin: 20px 0;
+  padding: 16px 24px;
+  background: var(--surface2);
+  border-left: 3px solid var(--accent);
+  font-style: italic;
+}
+.reader-content ul, .reader-content ol { margin: 16px 0; padding-left: 24px; }
+.reader-content li { margin-bottom: 8px; }
+.bonus-section {
+  margin-top: 60px;
+  padding: 32px;
+  background: var(--surface2);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-accent);
+}
+.bonus-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><span>◈</span> PsyDoc</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="diagnostics.html">Діагностика</a></li>
+    <li><a href="therapy.html">МАК-карти</a></li>
+    <li><a href="education.html">Освіта</a></li>
+    <li><a href="training.html">Тренування</a></li>
+    <li><a href="profile.html">👤 Профіль</a></li>
+    <li><a href="chat.html">🤖 AI-чат</a></li>
+    <li><a href="journal.html">📔 Щоденник</a></li>
+    <li><a href="book.html" class="active">📖 Книга</a></li>
+    <li><a href="blog.html">📝 Блог</a></li>
+    <li><a href="courses.html">🎓 Курси</a></li>
+    <li><a href="sessions.html">💬 Сесії</a></li>
+    <li><a href="resources.html">📚 Ресурси</a></li>
+    <li><a href="about.html">ℹ️ Про нас</a></li>
+    <li><a href="crisis.html" style="color:#ff5555;">🆘 Кризова</a></li>
+  </ul>
+  <div class="nav-right"><span>Доступів:</span><span class="nav-badge" id="nav-balance">0</span></div>
+</nav>
+
+<div class="page-wrap">
+<section class="section">
+<div class="container">
+
+  <div class="book-hero">
+    <h1>Інтегративна психотерапія<br>та психологічне консультування</h1>
+    <div class="author">Катерина Тарасова (PsyDoc)</div>
+    <p class="description">Практичний посібник для практикуючих психологів, психотерапевтів, кризових фахівців та психологів ЗСУ</p>
+  </div>
+
+  <div class="book-layout">
+    <div class="book-cover-side">
+      <div class="book-cover">
+        <div class="book-cover-icon">🦋</div>
+        <div class="book-cover-title">Інтегративна психотерапія</div>
+        <div class="book-cover-subtitle">та психологічне консультування</div>
+        <div class="book-cover-author">Катерина Тарасова<br>PsyDoc</div>
+      </div>
+    </div>
+
+    <div class="book-info-side">
+      <p><strong>Ця книга народилась із практики.</strong> Не з теорії заради теорії — а з конкретної роботи з людьми, які переживають біль, страх, втрату та травму. З роботи в умовах, коли немає часу на роздуми, де кожне слово важить, де психолог є останньою лінією між людиною та прірвою.</p>
+
+      <div class="book-meta-grid">
+        <div class="meta-item"><div class="meta-value">10</div><div class="meta-label">частин</div></div>
+        <div class="meta-item"><div class="meta-value">24</div><div class="meta-label">розділи</div></div>
+        <div class="meta-item"><div class="meta-value">30+</div><div class="meta-label">технік</div></div>
+        <div class="meta-item"><div class="meta-value">12</div><div class="meta-label">бонусних матеріалів</div></div>
+      </div>
+
+      <div class="purchase-options">
+        <button class="btn btn-primary" onclick="showFullBook()">📖 Читати онлайн</button>
+        <button class="btn btn-ghost" onclick="downloadBook()">📥 Завантажити PDF</button>
+        <button class="btn btn-ghost" onclick="showPreview()">🔍 Уривок (Передмова)</button>
+      </div>
+      <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 16px;">📌 Повний текст доступний за підпискою "Безліміт 30 днів" або окремою оплатою</p>
+    </div>
+  </div>
+
+  <!-- ЗМІСТ КНИГИ -->
+  <div class="chapter-list">
+    <h2 style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 300; margin-bottom: 24px;">📑 Зміст</h2>
+
+    <div class="chapter-group"><div class="chapter-group-title">Частина I. Основи психотерапії</div>
+      <div class="chapter-items">
+        <div class="chapter-item" onclick="openChapter(1,1)"><span><span class="chapter-num">Розділ 1</span> <span class="chapter-name">Роль психолога. Інтегративний підхід</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(1,2)"><span><span class="chapter-num">Розділ 2</span> <span class="chapter-name">Етика та межі в психотерапії</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(1,3)"><span><span class="chapter-num">Розділ 3</span> <span class="chapter-name">Структура сесії. Встановлення контакту</span></span><span class="read-badge">→</span></div>
+      </div>
+    </div>
+
+    <div class="chapter-group"><div class="chapter-group-title">Частина II. Військова психологія (ЗСУ)</div>
+      <div class="chapter-items">
+        <div class="chapter-item" onclick="openChapter(2,4)"><span><span class="chapter-num">Розділ 4</span> <span class="chapter-name">Психологія військовослужбовця</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(2,5)"><span><span class="chapter-num">Розділ 5</span> <span class="chapter-name">Бойовий стрес та гострі реакції</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(2,6)"><span><span class="chapter-num">Розділ 6</span> <span class="chapter-name">Як говорити з військовими. Техніки стабілізації</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(2,7)"><span><span class="chapter-num">Розділ 7</span> <span class="chapter-name">Адаптація після служби</span></span><span class="read-badge">→</span></div>
+      </div>
+    </div>
+
+    <div class="chapter-group"><div class="chapter-group-title">Частина III. ПТСР та травма</div>
+      <div class="chapter-items">
+        <div class="chapter-item" onclick="openChapter(3,8)"><span><span class="chapter-num">Розділ 8</span> <span class="chapter-name">Механізми травми. Нейробіологія ПТСР</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(3,9)"><span><span class="chapter-num">Розділ 9</span> <span class="chapter-name">Тригери, флешбеки, дисоціація</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(3,10)"><span><span class="chapter-num">Розділ 10</span> <span class="chapter-name">Стабілізація. Тілесна робота. Адаптований EMDR</span></span><span class="read-badge">→</span></div>
+      </div>
+    </div>
+
+    <div class="chapter-group"><div class="chapter-group-title">Частина IV. Шокова (кризова) психотерапія</div>
+      <div class="chapter-items">
+        <div class="chapter-item" onclick="openChapter(4,11)"><span><span class="chapter-num">Розділ 11</span> <span class="chapter-name">Шокова терапія як метод. Принципи</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(4,12)"><span><span class="chapter-num">Розділ 12</span> <span class="chapter-name">Техніки та алгоритми кризового втручання</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(4,13)"><span><span class="chapter-num">Розділ 13</span> <span class="chapter-name">Ризики та помилки</span></span><span class="read-badge">→</span></div>
+      </div>
+    </div>
+
+    <div class="chapter-group"><div class="chapter-group-title">Частина V. Інтеграція напрямів</div>
+      <div class="chapter-items">
+        <div class="chapter-item" onclick="openChapter(5,14)"><span><span class="chapter-num">Розділ 14</span> <span class="chapter-name">КПТ, психоаналіз, гештальт</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(5,15)"><span><span class="chapter-num">Розділ 15</span> <span class="chapter-name">Тілесна, арт-, схема-, наративна терапія</span></span><span class="read-badge">→</span></div>
+      </div>
+    </div>
+
+    <div class="chapter-group"><div class="chapter-group-title">Частина VI. Метафоричні карти (МАК)</div>
+      <div class="chapter-items">
+        <div class="chapter-item" onclick="openChapter(6,16)"><span><span class="chapter-num">Розділ 16</span> <span class="chapter-name">МАК як метод. Теорія та практика</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(6,17)"><span><span class="chapter-num">Розділ 17</span> <span class="chapter-name">Техніки МАК. Сесія. Діалоги</span></span><span class="read-badge">→</span></div>
+      </div>
+    </div>
+
+    <div class="chapter-group"><div class="chapter-group-title">Частина VII. Практика консультування</div>
+      <div class="chapter-items">
+        <div class="chapter-item" onclick="openChapter(7,18)"><span><span class="chapter-num">Розділ 18</span> <span class="chapter-name">Діагностика. Гіпотези. Вибір техніки</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(7,19)"><span><span class="chapter-num">Розділ 19</span> <span class="chapter-name">Робота з запитами: тривога, депресія, страхи, агресія</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(7,20)"><span><span class="chapter-num">Розділ 20</span> <span class="chapter-name">Складні випадки. Опір. Перенесення</span></span><span class="read-badge">→</span></div>
+      </div>
+    </div>
+
+    <div class="chapter-group"><div class="chapter-group-title">Частина VIII. Алгоритми та інструменти</div>
+      <div class="chapter-items">
+        <div class="chapter-item" onclick="openChapter(8,21)"><span><span class="chapter-num">Розділ 21</span> <span class="chapter-name">Алгоритми. Перша сесія. Кризова допомога</span></span><span class="read-badge">→</span></div>
+        <div class="chapter-item" onclick="openChapter(8,22)"><span><span class="chapter-num">Розділ 22</span> <span class="chapter-name">Банк питань психолога</span></span><span class="read-badge">→</span></div>
+      </div>
+    </div>
+
+    <div class="chapter-group"><div class="chapter-group-title">Частина IX. Психолог про себе</div>
+      <div class="chapter-items">
+        <div class="chapter-item" onclick="openChapter(9,23)"><span><span class="chapter-num">Розділ 23</span> <span class="chapter-name">Вигоряння. Захист психіки. Саморегуляція</span></span><span class="read-badge">→</span></div>
+      </div>
+    </div>
+
+    <div class="chapter-group"><div class="chapter-group-title">Частина X. Кейси та розбір помилок</div>
+      <div class="chapter-items">
+        <div class="chapter-item" onclick="openChapter(10,24)"><span><span class="chapter-num">Розділ 24</span> <span class="chapter-name">Реалістичні кейси. Розбір помилок психолога</span></span><span class="read-badge">→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- БОНУСНІ МАТЕРІАЛИ (від мене) -->
+  <div class="bonus-section">
+    <div class="bonus-title">🎁 Бонусні матеріали (додані редакцією)</div>
+    <p style="color: var(--text-muted); margin-bottom: 16px;">Додаткові розділи, яких немає в оригіналі, але які розширюють практичну цінність книги:</p>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="chapter-item" onclick="openBonus('checklist')"><span><span class="chapter-num">Бонус 1</span> <span class="chapter-name">📋 Чек-лист першої сесії з військовим</span></span><span class="read-badge">→</span></div>
+      <div class="chapter-item" onclick="openBonus('protocol')"><span><span class="chapter-num">Бонус 2</span> <span class="chapter-name">📄 Шаблон супервізійного запиту</span></span><span class="read-badge">→</span></div>
+      <div class="chapter-item" onclick="openBonus('techniques')"><span><span class="chapter-num">Бонус 3</span> <span class="chapter-name">🛠️ Додаткові техніки (Тільки сьогодні, Дихання квадратом, Якір ресурсу)</span></span><span class="read-badge">→</span></div>
+      <div class="chapter-item" onclick="openBonus('selfcare')"><span><span class="chapter-num">Бонус 4</span> <span class="chapter-name">💆 Щоденник самодопомоги для психолога (30 днів)</span></span><span class="read-badge">→</span></div>
+      <div class="chapter-item" onclick="openBonus('crisis-cards')"><span><span class="chapter-num">Бонус 5</span> <span class="chapter-name">🃏 Картки кризових інтервенцій (роздрукуй і носи з собою)</span></span><span class="read-badge">→</span></div>
+    </div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<!-- MODAL ДЛЯ ЧИТАННЯ -->
+<div class="overlay" id="reader-modal">
+  <div class="modal reader-modal">
+    <button class="modal-close" onclick="closeReader()">×</button>
+    <div id="reader-content" class="reader-content"></div>
+    <div style="margin-top: 24px; text-align: center;"><button class="btn btn-primary" onclick="closeReader()">Закрити</button></div>
+  </div>
+</div>
+
+<!-- MODAL ДЛЯ УРИВКУ -->
+<div class="overlay" id="preview-modal">
+  <div class="modal" style="max-width: 600px;">
+    <button class="modal-close" onclick="closePreview()">×</button>
+    <h3 style="font-family: var(--font-display); font-size: 1.3rem;">Передмова</h3>
+    <div style="margin-top: 20px; color: var(--text-muted); line-height: 1.8; max-height: 400px; overflow-y: auto;">
+      <p><em>Ця книга народилась із практики. Не з теорії заради теорії — а з конкретної роботи з людьми, які переживають біль, страх, втрату та травму. З роботи в умовах, коли немає часу на роздуми, де кожне слово важить, де психолог є останньою лінією між людиною та прірвою.</em></p>
+      <p style="margin-top: 16px;">Україна перебуває у стані війни. Це означає, що психологи сьогодні — це не тільки фахівці кабінетної практики. Це люди, які працюють поруч із солдатами на передовій, у шпиталях, у кризових центрах, у підвалах під час бомбардувань.</p>
+      <p style="margin-top: 16px;">Ця книга — практичний інструмент. Вона написана для тих, хто вже працює або готується працювати в найскладніших умовах.</p>
+    </div>
+    <div style="margin-top: 24px;"><button class="btn btn-primary" style="width: 100%;" onclick="closePreview(); showFullBook()">📖 Читати повну версію</button></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+// ========== ОСНОВНІ РОЗДІЛИ ==========
+function getChapterContent(part, chapter) {
+  const contents = {
+    '1-1': `<h2>Розділ 1. Роль психолога. Інтегративний підхід</h2><h3>1.1. Хто такий психолог у сучасному контексті</h3><p>Психолог — це не людина, яка «дає поради». Це фахівець, який створює умови, за яких клієнт сам знаходить свій шлях. У контексті бойових дій, масового горя та соціальної травматизації роль психолога ускладнюється.</p><h4>Ключові функції психолога:</h4><ul><li>Діагностична</li><li>Терапевтична</li><li>Стабілізаційна</li><li>Навчальна</li><li>Профілактична</li><li>Кризова</li></ul><h3>1.2. Інтегративний підхід</h3><p>Інтегративна психотерапія — це осмислений вибір інструментів з різних терапевтичних традицій.</p><blockquote>ПРИНЦИП ІНТЕГРАЦІЇ: Правильний інструмент у правильний момент.</blockquote>`,
+    '1-2': `<h2>Розділ 2. Етика та межі в психотерапії</h2><h3>2.1. Базові етичні принципи</h3><p>Етика в психотерапії — це система цінностей, яка захищає клієнта від зловживань владою.</p><h4>П'ять базових принципів:</h4><ul><li>Автономія</li><li>Благодіяння</li><li>Ненанесення шкоди</li><li>Справедливість</li><li>Вірність</li></ul><h3>2.2. Конфіденційність та її межі</h3><p>Конфіденційність — це не абсолют. Вона може бути порушена при загрозі життю.</p>`,
+    '1-3': `<h2>Розділ 3. Структура сесії</h2><h3>3.1. Анатомія терапевтичної сесії</h3><ul><li>Відкриття (5 хв)</li><li>Дослідження (20-25 хв)</li><li>Трансформація (10-15 хв)</li><li>Завершення (5-10 хв)</li><li>Стабілізація (5 хв)</li></ul><h3>3.2. Встановлення терапевтичного альянсу</h3><p>Якість альянсу — найпотужніший предиктор ефективності терапії.</p>`,
+    '2-4': `<h2>Розділ 4. Психологія військовослужбовця</h2><h3>4.1. Специфіка психологічного світу бійця</h3><ul><li>Висока толерантність до загрози</li><li>Труднощі з довірою</li><li>Гіперпильність</li><li>Звичка пригнічувати емоції</li></ul><h3>4.2. Бойова психічна травма</h3><p>Не кожен стрес є патологічним. Проблема виникає, коли стрес стає хронічним.</p>`,
+    '2-5': `<h2>Розділ 5. Бойовий стрес та гострі реакції</h2><h3>5.1. Нейробіологія бойового стресу</h3><p>Під час загрози мигдалеподібне тіло ініціює реакцію «бий або тікай».</p><h3>5.2. Типи гострих реакцій</h3><ul><li>Збудливий тип</li><li>Загальмований тип</li><li>Дисоціативний тип</li><li>Агресивний тип</li><li>Фугативний тип</li></ul>`,
+    '2-6': `<h2>Розділ 6. Як говорити з військовими</h2><h3>6.1. Мова, яка відкриває</h3><p>Мова психолога має бути прямою, без жаргону, без повчань.</p><h3>6.2. Заборонені фрази</h3><ul><li>❌ «Я розумію, що ви пережили»</li><li>❌ «Все буде добре»</li><li>❌ «Інші ж справляються»</li></ul>`,
+    '2-7': `<h2>Розділ 7. Адаптація після служби</h2><p>Повернення додому — це не кінець війни для психіки. Це початок нового етапу.</p><h3>Типові проблеми:</h3><ul><li>Гіперпильність</li><li>Реакція переляку</li><li>Труднощі зі сном</li><li>Конфлікти в сім'ї</li></ul>`,
+    '3-8': `<h2>Розділ 8. Механізми травми</h2><p>Травма — це не подія. Травма — це те, що відбувається всередині нервової системи.</p><blockquote>Травматична пам'ять живе поза часом. Нервова система не знає, що «це вже минуло».</blockquote>`,
+    '3-9': `<h2>Розділ 9. Тригери, флешбеки, дисоціація</h2><h3>Алгоритм роботи під час флешбеку:</h3><ol><li>НЕ торкатись без дозволу</li><li>Говорити спокійно: «Ви в безпеці. Це минуле»</li><li>Техніка орієнтації</li><li>Заземлення 5-4-3-2-1</li><li>Дихання разом</li></ol>`,
+    '3-10': `<h2>Розділ 10. Стабілізація. Тілесна робота</h2><h3>Фазова модель роботи з травмою:</h3><ol><li>Безпека та стабілізація</li><li>Опрацювання травматичного матеріалу</li><li>Інтеграція та відновлення</li></ol><h3>Техніка «Безпечне місце»</h3><p>Створення внутрішнього ресурсу, до якого клієнт може повернутись у важкі моменти.</p>`,
+    '4-11': `<h2>Розділ 11. Шокова терапія як метод</h2><p>Шокова психотерапія — це система інтервенцій високої інтенсивності для швидкого переривання дисфункційного стану.</p><h3>Ключові принципи:</h3><ul><li>Швидкий захват уваги</li><li>Директивний стиль</li><li>Тілесне заземлення</li><li>Мінімум слів, максимум дії</li></ul>`,
+    '4-12': `<h2>Розділ 12. Техніки кризового втручання</h2><h3>Техніка «Обрив паніки»</h3><ol><li>Встати поруч з клієнтом</li><li>Рівний голос: «Увага. Ви в безпеці»</li><li>Зорова фіксація</li><li>Дихання разом</li><li>Тілесне заземлення</li></ol>`,
+    '4-13': `<h2>Розділ 13. Ризики та помилки</h2><h3>Типові помилки:</h3><ul><li>Паніка психолога</li><li>Надлишок слів</li><li>Торкання без дозволу</li><li>Залишити клієнта сам на сам</li></ul>`,
+    '5-14': `<h2>Розділ 14. КПТ, психоаналіз, гештальт</h2><h3>КПТ</h3><p>Структурований підхід, заснований на зв'язку думок, емоцій та поведінки.</p><h3>Гештальт</h3><p>Фокус на «тут і зараз», завершення незавершеного.</p>`,
+    '5-15': `<h2>Розділ 15. Тілесна, арт-, схема-, наративна терапія</h2><p>Тіло пам'ятає те, що свідомість забула. Арт-терапія обходить раціональні захисти.</p>`,
+    '6-16': `<h2>Розділ 16. МАК як метод</h2><p>Метафоричні асоціативні карти — проєктивний інструмент, який дозволяє обійти раціональні захисти.</p><blockquote>Травматична пам'ять зберігається у вигляді образів. МАК говорять мовою цих образів.</blockquote>`,
+    '6-17': `<h2>Розділ 17. Техніки МАК</h2><h3>Техніка «Безпечне місце»</h3><h3>Техніка «Моя травма»</h3><h3>Техніка «Внутрішній герой»</h3>`,
+    '7-18': `<h2>Розділ 18. Діагностика. Гіпотези</h2><p>Діагностика — це не постановка діагнозу, а розуміння клієнта, його ресурсів та запиту.</p>`,
+    '7-19': `<h2>Розділ 19. Робота з запитами</h2><h3>Тривога, депресія, горе, адаптація після служби</h3>`,
+    '7-20': `<h2>Розділ 20. Складні випадки</h2><h3>Опір, перенесення, агресивний клієнт</h3>`,
+    '8-21': `<h2>Розділ 21. Алгоритми</h2><h3>Алгоритм першої сесії</h3><h3>Алгоритм кризової допомоги</h3>`,
+    '8-22': `<h2>Розділ 22. Банк питань психолога</h2><ul><li>Відкривальні питання</li><li>Питання для роботи з травмою</li><li>Питання для військових</li><li>Поглиблювальні питання</li></ul>`,
+    '9-23': `<h2>Розділ 23. Вигоряння</h2><p>Психологи — група ризику. Вигоряння означає, що людина давала більше, ніж відновлювала.</p><h3>Техніка «Контейнер»</h3><h3>Техніка «Вихід із ролі»</h3>`,
+    '10-24': `<h2>Розділ 24. Кейси</h2><h3>Кейс 1: Військовий з ПТСР</h3><h3>Кейс 2: Суїцидальний кризис</h3><h3>Кейс 3: Втрата близької людини</h3><h3>Кейс 4: Паніка на сесії</h3>`
+  };
+  return contents[`${part}-${chapter}`] || `<h2>Розділ ${chapter}</h2><p>Текст розділу буде додано найближчим часом.</p>`;
+}
+
+// ========== БОНУСНІ МАТЕРІАЛИ ==========
+function openBonus(type) {
+  let content = '';
+  if (type === 'checklist') {
+    content = `<h2>📋 Чек-лист першої сесії з військовим</h2>
+    <ul><li>✅ Привітання, представлення, конфіденційність</li><li>✅ «Що привело вас сюди саме зараз?»</li><li>✅ Оцінка стану: сон, їжа, стосунки, робота</li><li>✅ Суїцидальний ризик (пряме запитання)</li><li>✅ Ресурси: «Що допомагає?»</li><li>✅ Контракт: мета, формат, межі</li><li>✅ «Що ви виносите з нашої зустрічі?»</li></ul>`;
+  } else if (type === 'protocol') {
+    content = `<h2>📄 Шаблон супервізійного запиту</h2>
+    <p><strong>1. Контекст:</strong> (хто клієнт, скільки сесій, що відбувається)</p>
+    <p><strong>2. Запит супервізії:</strong> (що мене турбує? де я застряг?)</p>
+    <p><strong>3. Моя гіпотеза:</strong> (що, на мою думку, відбувається?)</p>
+    <p><strong>4. Що я зробив(ла):</strong> (які інтервенції використовував(ла)?)</p>
+    <p><strong>5. Де я відчуваю труднощі:</strong> (емоції, думки, тілесні відчуття)</p>
+    <p><strong>6. Що я хочу отримати від супервізії:</strong> (підтримку, нову техніку, іншу гіпотезу)</p>`;
+  } else if (type === 'techniques') {
+    content = `<h2>🛠️ Додаткові техніки</h2>
+    <h3>Техніка «Тільки сьогодні»</h3>
+    <p>Коли тривога про майбутнє паралізує, скажи собі: «Я не зобов'язаний думати про завтра. Тільки сьогодні. Тільки цю хвилину».</p>
+    <h3>Техніка «Дихання квадратом»</h3>
+    <p>Вдих 4с — затримка 4с — видих 4с — затримка 4с. Повторити 10 разів. Заспокоює нервову систему.</p>
+    <h3>Техніка «Якір ресурсу»</h3>
+    <p>Згадай момент, коли ти відчував(ла) силу. Стисни кулак. Запам'ятай це відчуття. Це твій якір.</p>`;
+  } else if (type === 'selfcare') {
+    content = `<h2>💆 Щоденник самодопомоги для психолога (30 днів)</h2>
+    <p><strong>День 1-7: Спостереження</strong> — щовечора записуй 3 речі, які забрали енергію, і 3, які дали.</p>
+    <p><strong>День 8-14: Ритуали</strong> — введи один маленький ритуал відновлення після роботи.</p>
+    <p><strong>День 15-21: Кордони</strong> — відстеж, де ти порушуєш власні кордони.</p>
+    <p><strong>День 22-30: Ресурс</strong> — щодня роби одну річ, яка приносить задоволення.</p>`;
+  } else if (type === 'crisis-cards') {
+    content = `<h2>🃏 Картки кризових інтервенцій</h2>
+    <p><strong>Картка 1: Паніка</strong> — «Дихай зі мною. Вдих 4с — видих 8с. Назви 3 предмети навколо».</p>
+    <p><strong>Картка 2: Дисоціація</strong> — «Відчуй ноги на підлозі. Поклади руку на серце. Назви своє ім'я».</p>
+    <p><strong>Картка 3: Агресія</strong> — «Я бачу, що ви в люті. Я поруч. Розкажіть, що сталося».</p>
+    <p><strong>Картка 4: Суїцид</strong> — «Дякую, що сказали. Ми знайдемо вихід. Залишайтесь зі мною».</p>`;
+  }
+  document.getElementById('reader-content').innerHTML = content;
+  document.getElementById('reader-modal').classList.add('open');
+}
+
+function openChapter(part, chapter) { document.getElementById('reader-content').innerHTML = getChapterContent(part, chapter); document.getElementById('reader-modal').classList.add('open'); }
+function closeReader() { document.getElementById('reader-modal').classList.remove('open'); }
+function showPreview() { document.getElementById('preview-modal').classList.add('open'); }
+function closePreview() { document.getElementById('preview-modal').classList.remove('open'); }
+function showFullBook() { if (!APP.hasAccess()) { openModal('payment-modal'); return; } showToast('Повний текст книги доступний після оплати'); }
+function downloadBook() { if (!APP.hasAccess()) { openModal('payment-modal'); return; } showToast('Завантаження PDF розпочнеться...'); }
+</script>
+</body>
+</html>

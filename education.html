@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Освіта — PsyDoc</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.articles-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+@media(max-width:780px){ .articles-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:500px){ .articles-grid { grid-template-columns: 1fr; } }
+
+.article-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  cursor: pointer; transition: all 0.28s;
+}
+.article-card:hover { border-color: var(--border-accent); transform: translateY(-3px); }
+.article-top { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; position: relative; }
+.article-body { padding: 20px; }
+.article-tag { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.article-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 300; margin-bottom: 8px; line-height: 1.35; }
+.article-excerpt { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+.article-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 0.72rem; color: var(--text-dim); }
+
+/* Техніки самодопомоги */
+.techniques-section {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.techniques-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+@media(max-width:800px){ .techniques-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:500px){ .techniques-grid { grid-template-columns: 1fr; } }
+.technique-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.technique-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+}
+.technique-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.technique-name { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 8px; }
+.technique-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+.technique-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  margin-top: 12px;
+}
+.technique-badge.kpt { background: rgba(168,130,255,0.2); color: var(--accent); }
+.technique-badge.body { background: rgba(109,222,192,0.2); color: var(--accent2); }
+.technique-badge.breath { background: rgba(212,168,83,0.2); color: var(--gold); }
+.technique-badge.mak { background: rgba(240,163,208,0.2); color: var(--accent3); }
+.technique-badge.survival { background: rgba(255,107,107,0.2); color: var(--red); }
+
+/* Реакції виживання */
+.survival-section {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.survival-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+@media(max-width:800px){ .survival-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:500px){ .survival-grid { grid-template-columns: 1fr; } }
+.survival-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.survival-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+}
+.survival-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.survival-title { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 8px; }
+.survival-subtitle { font-size: 0.7rem; color: var(--accent); margin-bottom: 12px; }
+.survival-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+/* Модальне вікно */
+.technique-modal {
+  max-width: 700px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.technique-step {
+  background: var(--surface2);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.technique-step h4 {
+  font-family: var(--font-display);
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.reaction-list {
+  list-style: none;
+  padding: 0;
+}
+.reaction-list li {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.reaction-list strong {
+  color: var(--accent2);
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><span>◈</span> PsyDoc</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="diagnostics.html">Діагностика</a></li>
+    <li><a href="therapy.html">МАК-карти</a></li>
+    <li><a href="education.html" class="active">Освіта</a></li>
+    <li><a href="training.html">Тренування</a></li>
+    <li><a href="profile.html">👤 Профіль</a></li>
+    <li><a href="chat.html">🤖 AI-чат</a></li>
+    <li><a href="journal.html">📔 Щоденник</a></li>
+    <li><a href="book.html">📖 Книга</a></li>
+    <li><a href="blog.html">📝 Блог</a></li>
+    <li><a href="courses.html">🎓 Курси</a></li>
+    <li><a href="sessions.html">💬 Сесії</a></li>
+    <li><a href="resources.html">📚 Ресурси</a></li>
+    <li><a href="about.html">ℹ️ Про нас</a></li>
+    <li><a href="crisis.html" style="color:#ff5555;">🆘 Кризова</a></li>
+  </ul>
+  <div class="nav-right"><span>Доступів:</span><span class="nav-badge" id="nav-balance">0</span></div>
+</nav>
+
+<div class="page-wrap">
+<section class="section">
+<div class="container">
+
+  <div id="articles-list">
+    <div class="eyebrow gap-16">Освіта</div>
+    <h1 class="title gap-16">Психологія простими словами</h1>
+    <p class="lead gap-40">Теорія, яка допомагає розуміти себе та інших. Читай — і застосовуй.</p>
+
+    <div style="display:flex; gap:10px; margin-bottom:28px; flex-wrap:wrap;">
+      <button class="btn btn-sm btn-ghost filter-btn active" data-f="all">Всі</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-f="emotion">Емоції</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-f="trauma">Травма</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-f="relations">Стосунки</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-f="child">Діти</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-f="practice">Практика</button>
+    </div>
+
+    <div class="articles-grid" id="articles-grid"></div>
+  </div>
+
+  <!-- РЕАКЦІЇ ВИЖИВАННЯ (новий блок) -->
+  <div class="survival-section">
+    <div class="eyebrow gap-16">Психоедукація</div>
+    <h2 class="title gap-16">Реакції виживання</h2>
+    <p class="lead gap-40">Це те, що вмикається миттєво на рівні рептильного мозку. Це не слабкість — це еволюційний механізм захисту.</p>
+    
+    <div class="survival-grid" id="survival-grid"></div>
+  </div>
+
+  <!-- ТЕХНІКИ САМОДОПОМОГИ -->
+  <div class="techniques-section">
+    <div class="eyebrow gap-16">Практичні інструменти</div>
+    <h2 class="title gap-16">Техніки самодопомоги з різних напрямків</h2>
+    <p class="lead gap-40">КПТ, тілесна терапія, дихальні практики, МАК, арт-терапія — обирайте те, що вам підходить</p>
+    
+    <div class="techniques-grid" id="techniques-grid"></div>
+  </div>
+
+  <!-- READER -->
+  <div id="article-reader" style="display:none;">
+    <div style="margin-bottom:36px;">
+      <button class="btn btn-sm btn-ghost" onclick="backToArticles()">← До статей</button>
+    </div>
+    <div class="reader" id="reader-content"></div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<!-- МОДАЛЬНЕ ВІКНО ДЛЯ ТЕХНІКИ -->
+<div class="overlay" id="technique-modal">
+  <div class="modal technique-modal">
+    <button class="modal-close" onclick="closeModal('technique-modal')">×</button>
+    <div id="technique-content"></div>
+    <div style="margin-top: 24px; text-align: center;">
+      <button class="btn btn-primary" onclick="closeModal('technique-modal')">Закрити</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+// ========== СТАТТІ ==========
+const ARTICLES = [
+  {
+    id: 'burnout',
+    tag: 'emotion',
+    icon: '🔥',
+    color: 'linear-gradient(135deg, #1a0a0a 0%, #2d1010 100%)',
+    title: 'Вигорання: коли "просто втома" стає хворобою',
+    excerpt: 'Як відрізнити звичайну втому від емоційного вигорання — і що з цим робити',
+    time: '6 хв',
+    content: `<div class="eyebrow gap-16">Емоції</div><h1>Вигорання</h1><p>Вигорання — це стан хронічного стресу, який призводить до фізичного та емоційного виснаження.</p><blockquote>Вигорання — це не слабкість. Це результат тривалого перевищення власного ресурсу.</blockquote>`
+  },
+  {
+    id: 'attachment',
+    tag: 'relations',
+    icon: '🔗',
+    color: 'linear-gradient(135deg, #0a1020 0%, #101830 100%)',
+    title: 'Теорія прив\'язаності',
+    excerpt: 'Чотири стилі прив\'язаності та як вони впливають на твої стосунки',
+    time: '8 хв',
+    content: `<div class="eyebrow gap-16">Стосунки</div><h1>Теорія прив'язаності</h1><p>Теорія прив'язаності пояснює, як ранній досвід стосунків формує наші патерни близькості.</p>`
+  }
+];
+
+// ========== РЕАКЦІЇ ВИЖИВАННЯ ==========
+const SURVIVAL_REACTIONS = [
+  {
+    id: "fight",
+    icon: "👊",
+    title: "Бий (Fight)",
+    subtitle: "Мобілізація енергії для відсічі",
+    desc: "Гнів, агресія, бажання сперечатися, стиснуті кулаки, прискорене серцебиття. Це реакція нападу на загрозу.",
+    content: `
+      <h2>👊 Реакція «Бий» (Fight)</h2>
+      <p>Це еволюційний механізм, який вмикається, коли мозок оцінює загрозу як ту, що можна подолати силою.</p>
+      <div class="technique-step"><h4>📋 Як проявляється:</h4>
+        <ul><li>Гнів, роздратування, агресія</li><li>Бажання сперечатися, доводити свою правоту</li><li>Стиснуті кулаки, напружена щелепа</li><li>Прискорене серцебиття, відчуття жару</li><li>Бажання «напасти» словесно або фізично</li></ul>
+      </div>
+      <div class="technique-step"><h4>🛠️ Що допомагає:</h4>
+        <ul><li>Дати собі час на охолодження (вийти з кімнати, зробити паузу)</li><li>Фізичне навантаження (присідання, віджимання, прогулянка)</li><li>Техніка дихання 4-7-8 для зниження активації</li><li>Запитати себе: «Чи реальна ця загроза зараз?»</li></ul>
+      </div>
+      <p>✅ Важливо: гнів — це не погано. Це сигнал про порушення кордонів. Але важливо навчитись виражати його безпечно.</p>`
+  },
+  {
+    id: "flight",
+    icon: "🏃",
+    title: "Тікай (Flight)",
+    subtitle: "Прагнення уникнути загрози",
+    desc: "Паніка, метушня, бажання піти з приміщення, тривога, швидка мова, бажання втекти.",
+    content: `
+      <h2>🏃 Реакція «Тікай» (Flight)</h2>
+      <p>Це механізм уникнення небезпеки. Коли мозок вирішує, що загроза занадто велика для бою, вмикається втеча.</p>
+      <div class="technique-step"><h4>📋 Як проявляється:</h4>
+        <ul><li>Паніка, тривога, страх</li><li>Метушливість, нездатність всидіти на місці</li><li>Бажання піти, закритися, сховатися</li><li>Швидка, уривчаста мова</li><li>Відчуття «треба тікати», «не можу тут залишатись»</li></ul>
+      </div>
+      <div class="technique-step"><h4>🛠️ Що допомагає:</h4>
+        <ul><li>Техніка заземлення 5-4-3-2-1</li><li>Повільне дихання з подовженим видихом</li><li>Знайти безпечне місце і залишитись там на кілька хвилин</li><li>Сказати собі: «Я в безпеці зараз. Загрози немає.»</li></ul>
+      </div>
+      <p>✅ Важливо: якщо ви відчуваєте потребу втекти — це нормальна реакція. Але іноді варто перевірити, чи реальна загроза.</p>`
+  },
+  {
+    id: "freeze",
+    icon: "❄️",
+    title: "Замри (Freeze)",
+    subtitle: "Оцінка ситуації або спроба стати непомітним",
+    desc: "Ступор, заціпеніння, відчуття холоду, затримка дихання, неможливість рухатись або говорити.",
+    content: `
+      <h2>❄️ Реакція «Замри» (Freeze)</h2>
+      <p>Коли мозок не може оцінити, що краще — бити чи тікати, вмикається реакція завмирання. Це спроба стати непомітним для хижака.</p>
+      <div class="technique-step"><h4>📋 Як проявляється:</h4>
+        <ul><li>Ступор, заціпеніння, «відключення»</li><li>Неможливість рухатись або говорити</li><li>Відчуття холоду в тілі</li><li>Затримка дихання, поверхневе дихання</li><li>Погляд в одну точку, відсутність реакції</li></ul>
+      </div>
+      <div class="technique-step"><h4>🛠️ Що допомагає:</h4>
+        <ul><li>М'яке повернення в тіло: потерти руки, притупнути ногами</li><li>Покласти руку на серце або живіт — відчути тепло</li><li>Голос: попросити когось назвати ваше ім'я</li><li>Рух: спробувати поворухнути пальцями рук і ніг</li></ul>
+      </div>
+      <p>✅ Важливо: реакція завмирання — це не слабкість. Це спосіб вижити, коли інші варіанти не працюють.</p>`
+  },
+  {
+    id: "fawn",
+    icon: "🫂",
+    title: "Задобрювання (Fawn)",
+    subtitle: "Намагання зупинити агресію через покору",
+    desc: "Людина поводиться дуже ввічливо, намагається вгадати бажання іншого, втрачає власну позицію, погоджується на все.",
+    content: `
+      <h2>🫂 Реакція «Задобрювання» (Fawn)</h2>
+      <p>Це механізм, коли людина намагається «задобрити» агресора, щоб уникнути небезпеки. Часто формується в дитинстві.</p>
+      <div class="technique-step"><h4>📋 Як проявляється:</h4>
+        <ul><li>Надмірна ввічливість, посмішка через силу</li><li>Спроба вгадати бажання іншої людини</li><li>Втрата власної позиції, погодження на все</li><li>Відчуття провини за відмову</li><li>Труднощі з встановленням кордонів</li></ul>
+      </div>
+      <div class="technique-step"><h4>🛠️ Що допомагає:</h4>
+        <ul><li>Вчитись казати «ні» маленькими кроками</li><li>Техніка «Я не зобов'язаний(на) подобатись всім»</li><li>Практикувати фрази: «Мені потрібен час подумати»</li><li>Робота з самоцінністю: «Мої потреби важливі»</li></ul>
+      </div>
+      <p>✅ Важливо: задобрювання — це вивчений патерн виживання. Його можна змінити, навчаючись здорових кордонів.</p>`
+  },
+  {
+    id: "faint",
+    icon: "😵",
+    title: "Млість / Колапс (Faint)",
+    subtitle: "Крайня форма вимкнення",
+    desc: "Різке падіння тиску, слабкість у м'язах, аж до втрати свідомості. Це коли нервова система перевантажується.",
+    content: `
+      <h2>😵 Реакція «Млість / Колапс» (Faint)</h2>
+      <p>Це крайня форма реакції на загрозу, коли нервова система перевантажується і «вимикає» свідомість. Це біологічний захист від надмірного болю.</p>
+      <div class="technique-step"><h4>📋 Як проявляється:</h4>
+        <ul><li>Різке падіння артеріального тиску</li><li>Слабкість у м'язах, «ватні ноги»</li><li>Запаморочення, потемніння в очах</li><li>Втрата свідомості (непритомність)</li><li>Відчуття нереальності, «відлітання»</li></ul>
+      </div>
+      <div class="technique-step"><h4>🛠️ Що допомагає:</h4>
+        <ul><li>Лягти, підняти ноги вище голови</li><li>Холодна вода на обличчя та зап'ястя</li><li>Повільне дихання</li><li>Якщо непритомність сталася — звернутись до лікаря</li></ul>
+      </div>
+      <p>⚠️ Важливо: якщо такі реакції повторюються, варто звернутись до лікаря для виключення медичних причин.</p>`
+  },
+  {
+    id: "cognitive",
+    icon: "🧠",
+    title: "Когнітивні реакції",
+    subtitle: "Як змінюється мислення після стресу",
+    desc: "Труднощі з концентрацією, нав'язливі думки, провали пам'яті, проблеми з прийняттям рішень.",
+    content: `
+      <h2>🧠 Когнітивні реакції після стресу</h2>
+      <p>Стрес впливає не тільки на тіло, але й на мислення. Ось як це може проявлятись:</p>
+      <div class="technique-step"><h4>📋 Можливі прояви:</h4>
+        <ul><li><strong>Труднощі з концентрацією</strong> — неможливість дочитати сторінку, забування простих слів</li>
+        <li><strong>Нав'язливі думки</strong> — постійне «прокручування» події в голові</li>
+        <li><strong>Порушення пам'яті</strong> — провали або навпаки — надто яскраві фрагменти події</li>
+        <li><strong>Проблеми з прийняттям рішень</strong> — навіть прості вибори стають складними</li>
+      </ul>
+      </div>
+      <div class="technique-step"><h4>🛠️ Що допомагає:</h4>
+        <ul><li>Записувати думки — це знижує їх інтенсивність</li><li>Розбивати завдання на маленькі кроки</li><li>Техніки заземлення для повернення в «тут і зараз»</li><li>Звернення до психолога при тривалих порушеннях</li></ul>
+      </div>`
+  }
+];
+
+// ========== ТЕХНІКИ САМОДОПОМОГИ ==========
+const TECHNIQUES = [
+  {
+    id: "kpt-journal",
+    name: "Журнал думок (КПТ)",
+    icon: "📝",
+    desc: "Когнітивно-поведінкова техніка для роботи з автоматичними думками",
+    badge: "КПТ",
+    badgeClass: "kpt",
+    content: `<h2>📝 Журнал думок (КПТ)</h2><div class="technique-step"><h4>📋 Формат (5 колонок)</h4><ol><li><strong>Ситуація</strong> — що відбулось?</li><li><strong>Автоматична думка</strong> — що подумалось першим?</li><li><strong>Емоція</strong> — яка емоція? (0-100%)</li><li><strong>Альтернативна думка</strong> — зважена, реалістична</li><li><strong>Новий стан</strong> — яка емоція після переосмислення?</li></ol></div><p>✅ Спробуйте вести такий журнал 1-2 тижні.</p>`
+  },
+  {
+    id: "grounding",
+    name: "Заземлення 5-4-3-2-1",
+    icon: "🌍",
+    desc: "Техніка повернення в «тут і зараз» при паніці, тривозі, дисоціації",
+    badge: "Тілесна",
+    badgeClass: "body",
+    content: `<h2>🌍 Техніка заземлення «5-4-3-2-1»</h2><div class="technique-step"><h4>📋 Покроково:</h4><ol><li><strong>5</strong> — знайдіть 5 речей, які бачите</li><li><strong>4</strong> — знайдіть 4 речі, яких можете торкнутися</li><li><strong>3</strong> — знайдіть 3 звуки, які чуєте</li><li><strong>2</strong> — знайдіть 2 речі, які відчуваєте нюхом</li><li><strong>1</strong> — знайдіть 1 смак у роті</li></ol></div>`
+  },
+  {
+    id: "breath-478",
+    name: "Дихання 4-7-8",
+    icon: "🌬️",
+    desc: "Дихальна техніка для зниження тривоги та засинання",
+    badge: "Дихання",
+    badgeClass: "breath",
+    content: `<h2>🌬️ Дихання «4-7-8»</h2><div class="technique-step"><h4>📋 Алгоритм:</h4><ol><li><strong>Вдих</strong> — 4 секунди (через ніс)</li><li><strong>Затримка</strong> — 7 секунд</li><li><strong>Видих</strong> — 8 секунд (через рот)</li></ol><p>Повторіть 4-5 разів.</p></div>`
+  },
+  {
+    id: "safe-place",
+    name: "Безпечне місце",
+    icon: "🏠",
+    desc: "Створення внутрішньої опори та ресурсу",
+    badge: "Тілесна",
+    badgeClass: "body",
+    content: `<h2>🏠 Техніка «Безпечне місце»</h2><div class="technique-step"><h4>📋 Алгоритм:</h4><ol><li>Заплющіть очі, зробіть кілька вдихів</li><li>Уявіть місце, де ви почуваєтесь у безпеці</li><li>Додайте деталі: що бачите? чуєте? відчуваєте?</li><li>Знайдіть це відчуття в тілі</li><li>Дайте йому слово або образ — ваш якір</li></ol></div>`
+  },
+  {
+    id: "mak-one-card",
+    name: "МАК: Одна карта",
+    icon: "🃏",
+    desc: "Метафоричні карти — швидкий доступ до несвідомого",
+    badge: "МАК",
+    badgeClass: "mak",
+    content: `<h2>🃏 Техніка МАК «Одна карта»</h2><div class="technique-step"><h4>📋 Алгоритм:</h4><ol><li>Сформулюйте запит: «Що мені важливо побачити сьогодні?»</li><li>Витягніть одну карту</li><li>Опишіть: що бачите? Що привертає увагу?</li><li>Запитайте себе: «Що це нагадує у моєму житті?»</li></ol></div>`
+  },
+  {
+    id: "body-scan",
+    name: "Сканування тіла",
+    icon: "🫀",
+    desc: "Тілесна практика для зняття напруги",
+    badge: "Тілесна",
+    badgeClass: "body",
+    content: `<h2>🫀 Сканування тіла</h2><div class="technique-step"><h4>📋 Алгоритм:</h4><ol><li>Ляжте зручно, заплющіть очі</li><li>Проведіть увагою від пальців ніг до маківки</li><li>Де напруга? Де тепло? Де оніміння?</li><li>Не намагайтесь змінити — просто спостерігайте</li></ol></div>`
+  }
+];
+
+function renderArticles(filter = 'all') {
+  const grid = document.getElementById('articles-grid');
+  if (!grid) return;
+  const filtered = filter === 'all' ? ARTICLES : ARTICLES.filter(a => a.tag === filter);
+  grid.innerHTML = filtered.map(a => `
+    <div class="article-card" onclick="openArticle('${a.id}')">
+      <div class="article-top" style="background:${a.color};"><span>${a.icon}</span></div>
+      <div class="article-body">
+        <div class="article-tag">${a.tag}</div>
+        <div class="article-title">${a.title}</div>
+        <p class="article-excerpt">${a.excerpt}</p>
+        <div class="article-meta"><span>⏱ ${a.time}</span><span style="color:var(--accent);">Читати →</span></div>
+      </div>
+    </div>`).join('');
+}
+
+function renderSurvival() {
+  const grid = document.getElementById('survival-grid');
+  if (!grid) return;
+  grid.innerHTML = SURVIVAL_REACTIONS.map(r => `
+    <div class="survival-card" onclick="openTechnique('survival-${r.id}')">
+      <div class="survival-icon">${r.icon}</div>
+      <div class="survival-title">${r.title}</div>
+      <div class="survival-subtitle">${r.subtitle}</div>
+      <p class="survival-desc">${r.desc}</p>
+      <span class="technique-badge survival">Реакція виживання</span>
+    </div>
+  `).join('');
+}
+
+function renderTechniques() {
+  const grid = document.getElementById('techniques-grid');
+  if (!grid) return;
+  grid.innerHTML = TECHNIQUES.map(t => `
+    <div class="technique-card" onclick="openTechnique('${t.id}')">
+      <div class="technique-icon">${t.icon}</div>
+      <div class="technique-name">${t.name}</div>
+      <p class="technique-desc">${t.desc}</p>
+      <span class="technique-badge ${t.badgeClass}">${t.badge}</span>
+    </div>
+  `).join('');
+}
+
+function openTechnique(id) {
+  let content = '';
+  if (id.startsWith('survival-')) {
+    const survivalId = id.replace('survival-', '');
+    const reaction = SURVIVAL_REACTIONS.find(r => r.id === survivalId);
+    if (reaction) content = reaction.content;
+  } else {
+    const technique = TECHNIQUES.find(t => t.id === id);
+    if (technique) content = technique.content;
+  }
+  if (content) {
+    document.getElementById('technique-content').innerHTML = content;
+    openModal('technique-modal');
+  }
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    renderArticles(this.dataset.f);
+  });
+});
+
+function openArticle(id) {
+  const article = ARTICLES.find(a => a.id === id);
+  if (!article) return;
+  document.getElementById('articles-list').style.display = 'none';
+  document.getElementById('article-reader').style.display = 'block';
+  document.getElementById('reader-content').innerHTML = article.content;
+  window.scrollTo(0, 0);
+}
+
+function backToArticles() {
+  document.getElementById('articles-list').style.display = 'block';
+  document.getElementById('article-reader').style.display = 'none';
+}
+
+renderArticles();
+renderSurvival();
+renderTechniques();
+</script>
+</body>
+</html>

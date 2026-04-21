@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Діагностика — PsyDoc</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.tests-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media(max-width:780px){ .tests-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:500px){ .tests-grid { grid-template-columns: 1fr; } }
+
+.test-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+  cursor: pointer; transition: all 0.28s;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.test-card:hover { border-color: var(--border-accent); transform: translateY(-3px); }
+.test-card.locked { opacity: 0.65; }
+.test-icon { font-size: 1.8rem; line-height: 1; }
+.test-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 300; }
+.test-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; flex: 1; }
+.test-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.test-time { font-size: 0.72rem; color: var(--text-dim); }
+
+/* TEST RUNNER */
+#test-runner { display: none; }
+.q-block { max-width: 700px; margin: 0 auto; }
+.q-text {
+  font-family: var(--font-display); font-size: 1.6rem; font-weight: 300;
+  line-height: 1.35; margin-bottom: 32px;
+}
+.q-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.q-opt {
+  padding: 15px 20px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  cursor: pointer; font-size: 0.92rem; color: var(--text-muted);
+  transition: all 0.22s; text-align: left;
+}
+.q-opt:hover { border-color: var(--accent); color: var(--text); background: rgba(168,130,255,0.05); }
+.q-opt.selected { border-color: var(--accent); color: var(--accent); background: rgba(168,130,255,0.08); }
+.q-scale {
+  display: flex; justify-content: space-between; gap: 8px;
+  margin-bottom: 36px;
+}
+.scale-btn {
+  flex: 1; padding: 14px 8px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  cursor: pointer; font-size: 0.9rem; color: var(--text-muted);
+  transition: all 0.22s; text-align: center;
+}
+.scale-btn:hover { border-color: var(--accent); color: var(--accent); }
+.scale-btn.selected { background: var(--accent); border-color: var(--accent); color: #080810; }
+.scale-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-dim); margin-bottom: 8px; }
+
+/* RESULT */
+.result-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; padding: 36px; margin-bottom: 24px;
+  position: relative; overflow: hidden;
+}
+.result-box::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, var(--accent), transparent); }
+.result-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 300; margin-bottom: 16px; }
+.result-text { color: var(--text-muted); font-size: 0.93rem; line-height: 1.85; }
+.result-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0; }
+.score-item { background: var(--surface2); border-radius: var(--radius); padding: 14px 16px; }
+.score-label { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 8px; }
+.score-bar-wrap { height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.score-bar { height: 100%; border-radius: 4px; background: var(--accent); transition: width 0.8s ease; }
+.score-val { font-family: var(--font-display); font-size: 1.3rem; font-weight: 300; margin-top: 6px; }
+
+/* LUSCHER */
+.color-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 32px; }
+.color-swatch {
+  aspect-ratio: 1; border-radius: var(--radius); cursor: pointer;
+  border: 3px solid transparent; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+}
+.color-swatch:hover { transform: scale(1.08); border-color: var(--text); }
+.color-swatch.selected { border-color: white; transform: scale(1.12); box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+.color-swatch.eliminated { opacity: 0.25; cursor: default; transform: none !important; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><span>◈</span> PsyDoc</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="diagnostics.html" class="active">Діагностика</a></li>
+    <li><a href="therapy.html">МАК-карти</a></li>
+    <li><a href="education.html">Освіта</a></li>
+    <li><a href="training.html">Тренування</a></li>
+    <li><a href="profile.html">👤 Профіль</a></li>
+    <li><a href="chat.html">🤖 AI-чат</a></li>
+    <li><a href="journal.html">📔 Щоденник</a></li>
+    <li><a href="book.html">📖 Книга</a></li>
+    <li><a href="blog.html">📝 Блог</a></li>
+    <li><a href="courses.html">🎓 Курси</a></li>
+    <li><a href="sessions.html">💬 Сесії</a></li>
+    <li><a href="resources.html">📚 Ресурси</a></li>
+    <li><a href="about.html">ℹ️ Про нас</a></li>
+    <li><a href="crisis.html" style="color:#ff5555;">🆘 Кризова</a></li>
+  </ul>
+  <div class="nav-right"><span>Доступів:</span><span class="nav-badge" id="nav-balance">0</span></div>
+</nav>
+
+<div class="page-wrap">
+<section class="section">
+<div class="container">
+
+  <div id="test-list">
+    <div class="eyebrow gap-16">Діагностика</div>
+    <h1 class="title gap-16">Психологічні тести</h1>
+    <p class="lead gap-40">Наукові методики для дорослих та дітей. Перші питання безкоштовно — повний аналіз після оплати.</p>
+
+    <div style="display:flex; gap:10px; margin-bottom:32px; flex-wrap:wrap;">
+      <button class="btn btn-sm btn-ghost filter-btn active" data-filter="all">Всі</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-filter="adult">Дорослі</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-filter="child">Діти</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-filter="iq">Інтелект</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-filter="career">Профорієнтація</button>
+    </div>
+
+    <div class="tests-grid" id="tests-grid"></div>
+  </div>
+
+  <div id="test-runner">
+    <div style="margin-bottom:32px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+      <button class="btn btn-sm btn-ghost" onclick="backToList()">← Назад</button>
+      <span id="test-runner-name" style="font-family:var(--font-display); font-size:1.2rem; font-weight:300;"></span>
+      <span class="badge badge-accent" id="test-runner-badge"></span>
+    </div>
+    <div class="progress-bar" style="margin-bottom:8px;"><div class="progress-fill" id="runner-progress" style="width:0%"></div></div>
+    <p style="font-size:0.72rem; color:var(--text-dim); margin-bottom:40px;">
+      Питання <span id="runner-q-num">1</span> з <span id="runner-q-total">10</span>
+    </p>
+    <div class="q-block" id="runner-content"></div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="overlay" id="payment-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('payment-modal')">×</button>
+    <div class="eyebrow gap-16">Доступ до результату</div>
+    <div class="paywall-hook">"Ти вже почав(ла) бачити правду.<br>Питання — ти готовий(а) піти глибше?"</div>
+    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.7; margin-bottom:24px;" id="pm-label">Повний аналіз, інтерпретація та рекомендації</p>
+    <div class="paywall-btns">
+      <button class="pay-row featured" onclick="confirmPay(1)">
+        <span>Відкрити цей аналіз</span><span class="pay-price">150 грн / 120 грн для ветеранів</span>
+      </button>
+      <button class="pay-row" onclick="confirmPay(5)">
+        <span>5 аналізів</span><span class="pay-price">750 грн / 600 грн для ветеранів</span>
+      </button>
+      <button class="pay-row gold" onclick="confirmPay(999)">
+        <span>Безліміт 30 днів</span><span class="pay-price">3 000 грн / 2 400 грн для ветеранів</span>
+      </button>
+    </div>
+    <p style="text-align:center; margin-top:16px; font-size:0.74rem; color:var(--text-dim);">
+      🔒 Автоматичне відкриття після оплати · Демо-режим
+    </p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+// ========== ТЕСТИ ==========
+const TESTS = [
+  {
+    id: 'beck',
+    name: 'Шкала Бека',
+    icon: '🌀',
+    desc: 'Діагностика рівня депресії та тривоги. Швидкий та надійний клінічний тест.',
+    tags: ['adult'],
+    time: '5 хв',
+    questions: [
+      { type: 'scale', text: 'Як часто ти відчуваєш сум або пригніченість?', labels: ['Ніколи', 'Завжди'], vals: [0,1,2,3] },
+      { type: 'scale', text: 'Чи маєш ти труднощі з прийняттям рішень?', labels: ['Ні', 'Постійно'], vals: [0,1,2,3] },
+      { type: 'scale', text: 'Чи відчуваєш ти втрату інтересу до речей, які раніше подобались?', labels: ['Зовсім ні', 'Повністю'], vals: [0,1,2,3] },
+      { type: 'scale', text: 'Чи є у тебе проблеми зі сном?', labels: ['Немає', 'Дуже серйозні'], vals: [0,1,2,3] },
+      { type: 'scale', text: 'Чи відчуваєш ти себе втомленим(ою) без видимих причин?', labels: ['Ніколи', 'Весь час'], vals: [0,1,2,3] }
+    ],
+    freeCount: 3,
+    calcResult(answers) {
+      const sum = answers.reduce((a,b)=>a+b,0);
+      let level, color, text;
+      if (sum <= 9) { level = 'Мінімальна депресія'; color = 'var(--accent2)'; text = 'Твій емоційний стан у нормальному діапазоні.'; }
+      else if (sum <= 18) { level = 'Легка депресія'; color = 'var(--gold)'; text = 'Є ознаки емоційного виснаження. Варто звернути увагу на відпочинок.'; }
+      else if (sum <= 29) { level = 'Помірна депресія'; color = 'var(--accent3)'; text = 'Рекомендується консультація спеціаліста.'; }
+      else { level = 'Важка депресія'; color = 'var(--red)'; text = 'Виражені симптоми. Будь ласка, зверніться до психолога.'; }
+      return { level, color, text, score: sum, max: answers.length * 3,
+        scores: [{ label: 'Загальний бал', val: sum, max: answers.length * 3 }] };
+    }
+  },
+  {
+    id: 'mbti',
+    name: 'Тип особистості',
+    icon: '🧩',
+    desc: 'MBTI — 16 типів особистості. Зрозумій свої сильні сторони.',
+    tags: ['adult'],
+    time: '8 хв',
+    questions: [
+      { type: 'choice', text: 'Після напруженого дня ти краще відновлюєшся...', opts: ['Наодинці', 'В компанії'], vals: ['I','E'] },
+      { type: 'choice', text: 'При прийнятті рішень ти більше покладаєшся на...', opts: ['Логіку', 'Відчуття'], vals: ['T','F'] },
+      { type: 'choice', text: 'Як ти ставишся до планів?', opts: ['Планую заздалегідь', 'Гнучкість'], vals: ['J','P'] },
+      { type: 'choice', text: 'Ти більше довіряєш...', opts: ['Фактам', 'Інтуїції'], vals: ['S','N'] }
+    ],
+    freeCount: 3,
+    calcResult(answers) {
+      const EI = answers.filter(a => a === 'E').length > 1 ? 'E' : 'I';
+      const SN = answers.filter(a => a === 'N').length > 1 ? 'N' : 'S';
+      const TF = answers.filter(a => a === 'F').length > 1 ? 'F' : 'T';
+      const JP = answers.filter(a => a === 'P').length > 1 ? 'P' : 'J';
+      const type = EI + SN + TF + JP;
+      return { level: type, color: 'var(--accent)', text: 'Ваш тип особистості за MBTI', score: null, scores: [] };
+    }
+  },
+  {
+    id: 'luscher',
+    name: 'Тест Люшера',
+    icon: '🎨',
+    desc: 'Кольоровий тест. Визначає емоційний стан через вибір кольорів.',
+    tags: ['adult','child'],
+    time: '3 хв',
+    special: 'luscher'
+  },
+  {
+    id: 'self-diagnosis',
+    name: 'Самодіагностика стану',
+    icon: '🩺',
+    desc: 'Експрес-оцінка твого поточного психоемоційного стану (тривога, депресія, стрес).',
+    tags: ['adult'],
+    time: '6 хв',
+    questions: [
+      { type: 'scale', text: 'Я відчуваю сухість у роті', labels: ['Ніколи', 'Дуже часто'], vals: [0,1,2,3] },
+      { type: 'scale', text: 'Мені важко розслабитись', labels: ['Ніколи', 'Дуже часто'], vals: [0,1,2,3] },
+      { type: 'scale', text: 'Я відчуваю себе пригніченим(ою)', labels: ['Ніколи', 'Дуже часто'], vals: [0,1,2,3] },
+      { type: 'scale', text: 'Я дратуюсь через дрібниці', labels: ['Ніколи', 'Дуже часто'], vals: [0,1,2,3] }
+    ],
+    freeCount: 3,
+    calcResult(answers) {
+      const sum = answers.reduce((a,b)=>a+b,0);
+      let level = sum <= 5 ? 'Норма' : sum <= 10 ? 'Легкі порушення' : 'Високий рівень дистресу';
+      return { level, color: 'var(--accent2)', text: 'Рекомендується звернути увагу на свій стан.', score: sum, scores: [{ label: 'Показник', val: sum, max: 12 }] };
+    }
+  }
+];
+
+let currentTest = null;
+let currentQ = 0;
+let answers = [];
+let pendingUnlock = false;
+
+function renderTestList(filter = 'all') {
+  const grid = document.getElementById('tests-grid');
+  grid.innerHTML = '';
+  TESTS.filter(t => filter === 'all' || t.tags.includes(filter)).forEach(test => {
+    const done = APP.testResults[test.id];
+    grid.innerHTML += `
+      <div class="test-card" onclick="startTest('${test.id}')">
+        <div class="test-icon">${test.icon}</div>
+        <div class="test-name">${test.name}</div>
+        <p class="test-desc">${test.desc}</p>
+        <div class="test-meta">
+          ${test.tags.includes('child') ? '<span class="badge badge-green">Діти</span>' : ''}
+          <span class="test-time">⏱ ${test.time}</span>
+          ${done ? '<span class="badge badge-green">✓ Пройдено</span>' : ''}
+        </div>
+      </div>`;
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    renderTestList(this.dataset.filter);
+  });
+});
+
+function startTest(id) {
+  currentTest = TESTS.find(t => t.id === id);
+  if (!currentTest) return;
+  currentQ = 0; answers = [];
+  document.getElementById('test-list').style.display = 'none';
+  document.getElementById('test-runner').style.display = 'block';
+  document.getElementById('test-runner-name').textContent = currentTest.name;
+
+  if (currentTest.special === 'luscher') {
+    renderLuscher();
+  } else {
+    renderQuestion();
+  }
+}
+
+function backToList() {
+  document.getElementById('test-list').style.display = 'block';
+  document.getElementById('test-runner').style.display = 'none';
+  currentTest = null;
+}
+
+function renderQuestion() {
+  if (!currentTest.questions) return;
+  const total = currentTest.questions.length;
+  const pct = (currentQ / total) * 100;
+  document.getElementById('runner-progress').style.width = pct + '%';
+  document.getElementById('runner-q-num').textContent = currentQ + 1;
+  document.getElementById('runner-q-total').textContent = total;
+
+  const isFree = currentQ < (currentTest.freeCount || 3);
+  document.getElementById('test-runner-badge').textContent = isFree ? 'Безкоштовно' : 'Платно';
+  document.getElementById('test-runner-badge').className = 'badge ' + (isFree ? 'badge-green' : 'badge-accent');
+
+  const q = currentTest.questions[currentQ];
+  const c = document.getElementById('runner-content');
+
+  if (q.type === 'choice') {
+    c.innerHTML = `<h2 class="q-text">${q.text}</h2><div class="q-options">${q.opts.map((o,i) => `<button class="q-opt" onclick="answerChoice(${i})">${o}</button>`).join('')}</div>`;
+  } else if (q.type === 'scale') {
+    c.innerHTML = `<h2 class="q-text">${q.text}</h2><div class="scale-labels"><span>${q.labels[0]}</span><span>${q.labels[1]}</span></div><div class="q-scale">${q.vals.map((v,i) => `<button class="scale-btn" onclick="answerScale(${v}, this)">${i}</button>`).join('')}</div>`;
+  }
+}
+
+function answerChoice(idx) { answers.push(currentTest.questions[currentQ].vals[idx]); nextOrPaywall(); }
+function answerScale(val, btn) { document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); setTimeout(() => { answers.push(val); nextOrPaywall(); }, 300); }
+
+function nextOrPaywall() {
+  currentQ++;
+  if (currentQ >= currentTest.questions.length) showResult();
+  else if (currentQ >= (currentTest.freeCount || 3) && !APP.hasAccess()) { pendingUnlock = true; openModal('payment-modal'); }
+  else renderQuestion();
+}
+
+function onPaymentSuccess(type) { APP.addAccess(type); if (pendingUnlock) { pendingUnlock = false; renderQuestion(); } }
+
+function showResult() {
+  document.getElementById('runner-progress').style.width = '100%';
+  const res = currentTest.calcResult(answers);
+  APP.saveTestResult(currentTest.id, res.level);
+  APP.updateNavBadge();
+
+  const c = document.getElementById('runner-content');
+  c.innerHTML = `<div><div class="result-box"><div class="result-title" style="color:${res.color};">${res.level}</div><p class="result-text">${res.text}</p>${res.scores.length ? `<div class="result-scores">${res.scores.map(s => `<div class="score-item"><div class="score-label">${s.label}</div><div class="score-bar-wrap"><div class="score-bar" style="width:${Math.round(s.val/s.max*100)}%"></div></div><div class="score-val">${s.val} / ${s.max}</div></div>`).join('')}</div>` : ''}</div><button class="btn btn-primary" onclick="startTest('${currentTest.id}')">Пройти ще раз</button><button class="btn btn-ghost" onclick="backToList()">← До списку</button></div>`;
+}
+
+// LUSCHER
+const LUSCHER_COLORS = [
+  { color:'#1a3a6b', emoji:'🔵', name:'Синій', meaning:'Спокій, потреба у стабільності' },
+  { color:'#2d7a2d', emoji:'🟢', name:'Зелений', meaning:'Наполегливість, самоствердження' },
+  { color:'#c0392b', emoji:'🔴', name:'Червоний', meaning:'Енергія, активність' },
+  { color:'#e8a020', emoji:'🟡', name:'Жовтий', meaning:'Оптимізм, пошук можливостей' }
+];
+let luscherRound = 1, luscherChoices = [[], []], luscherColors = [], luscherOrder = [];
+
+function renderLuscher() {
+  document.getElementById('runner-q-num').textContent = luscherRound;
+  document.getElementById('runner-q-total').textContent = '2 раунди';
+  document.getElementById('runner-progress').style.width = ((luscherRound-1)/2*100) + '%';
+  luscherColors = [...LUSCHER_COLORS].sort(() => Math.random() - 0.5);
+  const c = document.getElementById('runner-content');
+  c.innerHTML = `<h2 class="q-text">Раунд ${luscherRound}: Обери кольори від найприємнішого до найменш приємного</h2><div class="color-grid" id="luscher-grid">${luscherColors.map((col,i) => `<div class="color-swatch" id="cs-${i}" style="background:${col.color};" onclick="pickLuscher(${i})" title="${col.name}"></div>`).join('')}</div><p>Обрано: <span id="luscher-count">0</span>/${luscherColors.length}</p>`;
+}
+
+function pickLuscher(idx) {
+  const swatch = document.getElementById('cs-' + idx);
+  if (swatch.classList.contains('eliminated')) return;
+  luscherOrder.push(idx);
+  swatch.classList.add('eliminated');
+  document.getElementById('luscher-count').textContent = luscherOrder.length;
+  if (luscherOrder.length === luscherColors.length) {
+    luscherChoices[luscherRound - 1] = [...luscherOrder];
+    luscherOrder = [];
+    if (luscherRound === 1) { luscherRound = 2; setTimeout(() => renderLuscher(), 500); }
+    else showLuscherResult();
+  }
+}
+
+function showLuscherResult() {
+  const firstChoice = luscherChoices[0][0];
+  const col = luscherColors[firstChoice] || LUSCHER_COLORS[0];
+  APP.saveTestResult('luscher', col.name);
+  APP.updateNavBadge();
+  document.getElementById('runner-content').innerHTML = `<div class="result-box"><div class="result-title" style="color:${col.color};">${col.emoji} ${col.name}</div><p>${col.meaning}</p><p style="margin-top:16px;">Перший обраний колір відображає вашу найактуальнішу потребу.</p></div><button class="btn btn-primary" onclick="luscherRound=1;luscherChoices=[[],[]];renderLuscher()">Пройти ще раз</button><button class="btn btn-ghost" onclick="backToList()">← До списку</button>`;
+}
+
+function confirmPay(pkg) {
+  closeModal('payment-modal');
+  APP.addAccess(pkg === 999 ? 'unlimited' : pkg);
+  showToast(`✓ ${pkg === 999 ? 'Безліміт активовано' : `+${pkg} доступ${pkg > 1 ? 'ів' : ''} додано`}`);
+  if (pendingUnlock) { pendingUnlock = false; renderQuestion(); }
+}
+
+renderTestList();
+</script>
+</body>
+</html>

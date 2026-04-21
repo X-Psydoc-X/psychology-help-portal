@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Курси та вебінари — PsyDoc</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+@media(max-width:800px){ .courses-grid { grid-template-columns: 1fr; } }
+
+.course-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.course-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+}
+.course-card.featured {
+  border: 2px solid var(--gold);
+  position: relative;
+}
+.course-card.featured::before {
+  content: "★ АВТОРСЬКИЙ ПРОЄКТ";
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--gold);
+  color: #080810;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  z-index: 1;
+}
+.course-image {
+  height: 180px;
+  background: linear-gradient(135deg, var(--surface2), var(--surface3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  position: relative;
+}
+.course-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--accent);
+  color: #080810;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+}
+.course-content {
+  padding: 28px;
+}
+.course-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+.course-subtitle {
+  color: var(--accent2);
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+.course-desc {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.course-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+.speakers {
+  margin-bottom: 20px;
+}
+.speaker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.speaker-avatar {
+  width: 40px;
+  height: 40px;
+  background: var(--surface2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.speaker-name {
+  font-weight: 400;
+}
+.speaker-title {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+.program-list {
+  margin: 20px 0;
+  padding-left: 20px;
+}
+.program-list li {
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+.price-block {
+  margin: 16px 0;
+  padding: 16px;
+  background: var(--surface2);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.price-original {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  text-decoration: line-through;
+}
+.price-current {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--accent);
+}
+.price-note {
+  font-size: 0.7rem;
+  color: var(--accent2);
+  margin-top: 8px;
+}
+.veteran-price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--gold);
+  margin-top: 8px;
+}
+
+.webinar-section {
+  margin-top: 60px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  margin-bottom: 32px;
+  text-align: center;
+}
+.webinar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media(max-width:800px){ .webinar-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:500px){ .webinar-grid { grid-template-columns: 1fr; } }
+.webinar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: all 0.3s;
+}
+.webinar-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+}
+.webinar-date {
+  color: var(--accent);
+  font-size: 0.75rem;
+  margin-bottom: 8px;
+}
+.webinar-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+.webinar-speaker {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+.webinar-price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--accent2);
+  margin-top: 12px;
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><span>◈</span> PsyDoc</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="diagnostics.html">Діагностика</a></li>
+    <li><a href="therapy.html">МАК-карти</a></li>
+    <li><a href="education.html">Освіта</a></li>
+    <li><a href="training.html">Тренування</a></li>
+    <li><a href="profile.html">👤 Профіль</a></li>
+    <li><a href="chat.html">🤖 AI-чат</a></li>
+    <li><a href="journal.html">📔 Щоденник</a></li>
+    <li><a href="book.html">📖 Книга</a></li>
+    <li><a href="blog.html">📝 Блог</a></li>
+    <li><a href="courses.html" class="active">🎓 Курси</a></li>
+    <li><a href="sessions.html">💬 Сесії</a></li>
+    <li><a href="resources.html">📚 Ресурси</a></li>
+    <li><a href="about.html">ℹ️ Про нас</a></li>
+    <li><a href="crisis.html" style="color:#ff5555;">🆘 Кризова</a></li>
+  </ul>
+  <div class="nav-right"><span>Доступів:</span><span class="nav-badge" id="nav-balance">0</span></div>
+</nav>
+
+<div class="page-wrap">
+<section class="section">
+<div class="container">
+
+  <div class="eyebrow gap-16">Навчання</div>
+  <h1 class="title gap-16">Курси та авторські проєкти</h1>
+  <p class="lead gap-40">Поглиблені програми для психологів, ветеранів, військових та їхніх родин</p>
+
+  <div class="courses-grid" id="courses-grid"></div>
+
+  <!-- ВЕБІНАРИ -->
+  <div class="webinar-section">
+    <h2 class="section-title">📅 Найближчі вебінари</h2>
+    <div class="webinar-grid" id="webinar-grid"></div>
+  </div>
+
+  <!-- АРХІВ -->
+  <div style="margin-top: 48px; text-align: center;">
+    <button class="btn btn-ghost" onclick="showArchives()">📼 Архів записів вебінарів →</button>
+  </div>
+
+</div>
+</section>
+</div>
+
+<!-- МОДАЛЬНЕ ВІКНО ДЛЯ РЕЄСТРАЦІЇ -->
+<div class="overlay" id="register-modal">
+  <div class="modal" style="max-width: 500px;">
+    <button class="modal-close" onclick="closeModal('register-modal')">×</button>
+    <h3 style="font-family: var(--font-display); font-size: 1.3rem;" id="register-title">Реєстрація</h3>
+    <p id="register-desc" style="color: var(--text-muted); margin: 16px 0;">Заповніть форму, і ми надішлемо посилання на ваш email</p>
+    <input type="text" placeholder="Ваше ім'я" id="reg-name" style="width:100%; margin-bottom:12px; padding:12px; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); color:var(--text);">
+    <input type="email" placeholder="Ваш email" id="reg-email" style="width:100%; margin-bottom:20px; padding:12px; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); color:var(--text);">
+    <input type="tel" placeholder="Телефон (Telegram/Viber)" id="reg-phone" style="width:100%; margin-bottom:20px; padding:12px; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); color:var(--text);">
+    <div class="veteran-check" style="background:rgba(212,168,83,0.1); padding:12px; border-radius:var(--radius); margin-bottom:16px;">
+      <label style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" id="is-veteran"> ⭐ Я є ветераном/ветеранкою (посвідчення УБД)
+      </label>
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="confirmRegistration()">Зареєструватися</button>
+    <p style="font-size:0.7rem; color:var(--text-dim); margin-top:16px;">🔒 Ми не передаємо ваші дані третім особам</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+// ========== АВТОРСЬКИЙ КУРС "ВІД ФРОНТУ ДО ДОМУ" ==========
+const FRONT_TO_HOME_CYCLE = {
+  id: "front-to-home-cycle",
+  title: "Від фронту до дому",
+  subtitle: "Як будувати діалог без мінних полів",
+  image: "🏡",
+  badge: "Авторський проєкт",
+  featured: true,
+  desc: "Унікальний курс від двох психологинь — ветеранки та цивільної. Поєднання глибокої терапевтичної експертності з реальним розумінням специфіки військового досвіду «зсередини».",
+  format: "Цикл 5 сесій",
+  duration: "5 зустрічей по 2 години",
+  location: "м. Рівне (офлайн) або онлайн",
+  priceCycle: 4000, // 800 * 5 = 4000
+  priceSingle: 1000,
+  veteranDiscount: 10,
+  speakers: [
+    { name: "Катерина Тарасова", title: "Психологиня, кризовий психолог, ветеранка ЗСУ, авторка МАК-карт", avatar: "🦋" },
+    { name: "Анастасія Кульчицька", title: "Психологиня, фахівчиня з сімейної терапії", avatar: "🌿" }
+  ],
+  program: [
+    "Тема 1: Психологія військового та цивільного — два різні світи",
+    "Тема 2: Як говорити про травму, не травмуючи",
+    "Тема 3: Конфлікти після повернення — звідки вони беруться",
+    "Тема 4: Комунікація без мінних полів — практичні техніки",
+    "Тема 5: Діти в сім'ї ветерана — як їм допомогти",
+    "Тема 6: Інтимна близькість після війни",
+    "Тема 7: Побудова нової ідентичності — хто я тепер?",
+    "Тема 8: Спільне планування майбутнього"
+  ]
+};
+
+// Інші курси
+const OTHER_COURSES = [
+  {
+    id: "mak-therapy",
+    title: "МАК-карти в терапії травми",
+    subtitle: "Практичний курс для психологів",
+    image: "🃏",
+    badge: "Для психологів",
+    featured: false,
+    desc: "Як використовувати метафоричні асоціативні карти в роботі з ПТСР, тривогою та кризовими станами.",
+    duration: "3 дні (16 годин)",
+    format: "Онлайн + записи",
+    price: 3500,
+    speakers: [{ name: "Катерина Тарасова", title: "Кризовий психолог, авторка колоди «Травма → Трансформація»", avatar: "🦋" }],
+    program: ["День 1: Теорія МАК", "День 2: Техніки роботи з ПТСР", "День 3: Супервізія"]
+  },
+  {
+    id: "self-help",
+    title: "Самодопомога при тривозі",
+    subtitle: "Для всіх, хто хоче навчитись керувати своїм станом",
+    image: "🧘",
+    badge: "Безкоштовно",
+    featured: false,
+    desc: "Практичний міні-курс із технік заземлення, дихання та роботи з автоматичними думками.",
+    duration: "4 вебінари",
+    format: "YouTube",
+    price: 0,
+    speakers: [
+      { name: "Катерина Тарасова", title: "Кризовий психолог", avatar: "🦋" },
+      { name: "Анастасія Кульчицька", title: "Психологиня", avatar: "🌿" }
+    ],
+    program: ["Вебінар 1: Що таке тривога", "Вебінар 2: Дихальні техніки", "Вебінар 3: КПТ-підхід", "Вебінар 4: Ресурсна рутина"]
+  }
+];
+
+// ВЕБІНАРИ
+const WEBINARS = [
+  { date: "22.04.2026", time: "19:00", title: "Перша допомога при панічній атаці", speaker: "Катерина Тарасова", price: "Безкоштовно", description: "Техніки, які можна застосувати одразу" },
+  { date: "29.04.2026", time: "19:00", title: "Як говорити з дитиною про війну", speaker: "Анастасія Кульчицька", price: "Безкоштовно", description: "Для батьків, педагогів, психологів" },
+  { date: "06.05.2026", time: "18:00", title: "Від фронту до дому — відкрита зустріч", speaker: "Катерина Тарасова & Анастасія Кульчицька", price: "Безкоштовно", description: "Презентація авторського курсу. Q&A" }
+];
+
+let currentCourse = null;
+let currentWebinar = null;
+let isVeteran = false;
+
+function renderCourses() {
+  const container = document.getElementById('courses-grid');
+  
+  // Головний авторський курс
+  const mainCourse = `
+    <div class="course-card featured">
+      <div class="course-image">
+        <span>${FRONT_TO_HOME_CYCLE.image}</span>
+        <span class="course-badge">${FRONT_TO_HOME_CYCLE.badge}</span>
+      </div>
+      <div class="course-content">
+        <div class="course-title">${FRONT_TO_HOME_CYCLE.title}</div>
+        <div class="course-subtitle">${FRONT_TO_HOME_CYCLE.subtitle}</div>
+        <p class="course-desc">${FRONT_TO_HOME_CYCLE.desc}</p>
+        
+        <div class="course-meta">
+          <span class="meta-item">⏱ ${FRONT_TO_HOME_CYCLE.duration}</span>
+          <span class="meta-item">🎥 ${FRONT_TO_HOME_CYCLE.format}</span>
+          <span class="meta-item">📍 ${FRONT_TO_HOME_CYCLE.location}</span>
+        </div>
+        
+        <div class="speakers">
+          ${FRONT_TO_HOME_CYCLE.speakers.map(s => `
+            <div class="speaker">
+              <div class="speaker-avatar">${s.avatar}</div>
+              <div>
+                <div class="speaker-name">${s.name}</div>
+                <div class="speaker-title">${s.title}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        
+        <div class="price-block">
+          <div><span class="price-current">${FRONT_TO_HOME_CYCLE.priceCycle} ₴</span> <span style="font-size:0.8rem;">за цикл 5 сесій</span></div>
+          <div class="veteran-price">⭐ ${FRONT_TO_HOME_CYCLE.priceCycle * 0.9} ₴ для ветеранів (знижка 10%)</div>
+          <div style="margin-top:12px;"><span class="price-current">${FRONT_TO_HOME_CYCLE.priceSingle} ₴</span> <span style="font-size:0.8rem;">за інтенсив (2 години)</span></div>
+          <div class="veteran-price">⭐ ${FRONT_TO_HOME_CYCLE.priceSingle * 0.9} ₴ для ветеранів (знижка 10%)</div>
+          <div class="price-note">🎁 Бонус: за вашою рекомендацією приходить ще один учасник — ви отримуєте знижку 10%</div>
+        </div>
+        
+        <button class="btn btn-primary btn-full" onclick="registerCourse('cycle', '${FRONT_TO_HOME_CYCLE.title}', ${FRONT_TO_HOME_CYCLE.priceCycle})">📝 Зареєструватись на цикл →</button>
+        <button class="btn btn-ghost btn-full" style="margin-top:12px;" onclick="registerCourse('single', '${FRONT_TO_HOME_CYCLE.title} (інтенсив)', ${FRONT_TO_HOME_CYCLE.priceSingle})">⚡ Зареєструватись на інтенсив →</button>
+      </div>
+    </div>
+  `;
+  
+  // Інші курси
+  const otherCoursesHtml = OTHER_COURSES.map(c => `
+    <div class="course-card">
+      <div class="course-image">
+        <span>${c.image}</span>
+        <span class="course-badge">${c.badge}</span>
+      </div>
+      <div class="course-content">
+        <div class="course-title">${c.title}</div>
+        <div class="course-subtitle">${c.subtitle}</div>
+        <p class="course-desc">${c.desc}</p>
+        <div class="course-meta">
+          <span class="meta-item">⏱ ${c.duration}</span>
+          <span class="meta-item">🎥 ${c.format}</span>
+        </div>
+        <div class="speakers">
+          ${c.speakers.map(s => `<div class="speaker"><div class="speaker-avatar">${s.avatar}</div><div><div class="speaker-name">${s.name}</div><div class="speaker-title">${s.title}</div></div></div>`).join('')}
+        </div>
+        <div class="price-block">
+          <span class="price-current">${c.price === 0 ? 'Безкоштовно' : c.price + ' ₴'}</span>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="registerCourse('other', '${c.title}', ${c.price})">Детальніше →</button>
+      </div>
+    </div>
+  `).join('');
+  
+  container.innerHTML = mainCourse + otherCoursesHtml;
+}
+
+function renderWebinars() {
+  const container = document.getElementById('webinar-grid');
+  container.innerHTML = WEBINARS.map(w => `
+    <div class="webinar-card">
+      <div class="webinar-date">📅 ${w.date} о ${w.time}</div>
+      <div class="webinar-title">${w.title}</div>
+      <div class="webinar-speaker">🎤 ${w.speaker}</div>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin: 8px 0;">${w.description}</p>
+      <div class="webinar-price">${w.price}</div>
+      <button class="btn btn-sm btn-primary" style="margin-top: 12px; width:100%;" onclick="registerForWebinar('${w.title}', '${w.price}')">Зареєструватись</button>
+    </div>
+  `).join('');
+}
+
+function registerCourse(type, title, price) {
+  currentCourse = { type, title, price };
+  const isFree = price === 0;
+  if (!isFree && !APP.hasAccess()) {
+    openModal('payment-modal');
+    return;
+  }
+  document.getElementById('register-title').textContent = `Реєстрація: ${title}`;
+  const finalPrice = isVeteran ? price * 0.9 : price;
+  document.getElementById('register-desc').innerHTML = `Заповніть форму, щоб зареєструватись.<br><strong>Вартість: ${isFree ? 'Безкоштовно' : finalPrice + ' ₴'}${isVeteran ? ' (знижка 10% для ветеранів)' : ''}</strong>`;
+  openModal('register-modal');
+}
+
+function registerForWebinar(title, price) {
+  currentWebinar = { title, price };
+  if (price !== "Безкоштовно" && !APP.hasAccess()) {
+    openModal('payment-modal');
+    return;
+  }
+  document.getElementById('register-title').textContent = `Реєстрація: ${title}`;
+  document.getElementById('register-desc').innerHTML = `Заповніть форму, щоб отримати посилання на вебінар.<br><strong>Вартість: ${price}</strong>`;
+  openModal('register-modal');
+}
+
+function confirmRegistration() {
+  const name = document.getElementById('reg-name').value;
+  const email = document.getElementById('reg-email').value;
+  const phone = document.getElementById('reg-phone').value;
+  const isVeteranChecked = document.getElementById('is-veteran').checked;
+  
+  if (!name || !email) {
+    showToast('Будь ласка, заповніть ім\'я та email');
+    return;
+  }
+  
+  if (currentCourse) {
+    const finalPrice = isVeteranChecked ? currentCourse.price * 0.9 : currentCourse.price;
+    showToast(`✓ Ви зареєстровані на курс "${currentCourse.title}". Деталі надіслано на ${email}`);
+    // Зберігаємо заявку
+    let requests = JSON.parse(localStorage.getItem('courseRequests') || '[]');
+    requests.push({ name, email, phone, course: currentCourse.title, price: finalPrice, isVeteran: isVeteranChecked, date: new Date().toISOString() });
+    localStorage.setItem('courseRequests', JSON.stringify(requests));
+  } else if (currentWebinar) {
+    showToast(`✓ Ви зареєстровані на вебінар "${currentWebinar.title}". Посилання надіслано на ${email}`);
+  }
+  
+  document.getElementById('reg-name').value = '';
+  document.getElementById('reg-email').value = '';
+  document.getElementById('reg-phone').value = '';
+  document.getElementById('is-veteran').checked = false;
+  closeModal('register-modal');
+  currentCourse = null;
+  currentWebinar = null;
+}
+
+function showArchives() {
+  showToast('Архів записів буде доступний найближчим часом');
+}
+
+// Оновлення статусу ветерана в модальному вікні
+document.getElementById('is-veteran')?.addEventListener('change', function(e) {
+  isVeteran = e.target.checked;
+  if (currentCourse) {
+    const finalPrice = isVeteran ? currentCourse.price * 0.9 : currentCourse.price;
+    document.getElementById('register-desc').innerHTML = `Заповніть форму, щоб зареєструватись.<br><strong>Вартість: ${finalPrice + ' ₴'}${isVeteran ? ' (знижка 10% для ветеранів)' : ''}</strong>`;
+  }
+});
+
+renderCourses();
+renderWebinars();
+</script>
+</body>
+</html>

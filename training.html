@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренування — PsyDoc</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.exercises-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+@media(max-width:720px){ .exercises-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:480px){ .exercises-grid { grid-template-columns: 1fr; } }
+
+.ex-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px 22px;
+  cursor: pointer; transition: all 0.28s; text-align: center;
+}
+.ex-card:hover { border-color: var(--border-accent); transform: translateY(-3px); }
+.ex-icon { font-size: 2.8rem; margin-bottom: 14px; }
+.ex-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 300; margin-bottom: 8px; }
+.ex-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+.difficulty {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  margin-top: 10px;
+}
+.difficulty.easy { background: rgba(109,222,192,0.2); color: var(--accent2); }
+.difficulty.medium { background: rgba(168,130,255,0.2); color: var(--accent); }
+.difficulty.hard { background: rgba(212,168,83,0.2); color: var(--gold); }
+
+/* SCHULTE */
+.schulte-table {
+  display: inline-grid; gap: 4px; margin: 0 auto;
+}
+.schulte-cell {
+  width: 72px; height: 72px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1.6rem; font-weight: 300;
+  cursor: pointer; transition: all 0.18s; user-select: none;
+}
+.schulte-cell:hover { border-color: var(--accent); color: var(--accent); }
+.schulte-cell.correct { background: rgba(109,222,192,0.1); border-color: var(--accent2); color: var(--accent2); }
+.schulte-cell.wrong { background: rgba(255,107,107,0.1); border-color: var(--red); color: var(--red); }
+
+/* MEMORY */
+.memory-grid { display: inline-grid; gap: 8px; }
+.mem-cell {
+  width: 80px; height: 80px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); cursor: pointer; display: flex; align-items: center;
+  justify-content: center; font-size: 2rem; transition: all 0.3s;
+}
+.mem-cell.revealed { background: var(--surface2); border-color: var(--border-accent); }
+.mem-cell.matched { background: rgba(109,222,192,0.12); border-color: var(--accent2); }
+.mem-cell.hidden-card { font-size: 0; background: var(--surface2); }
+
+/* STROOP */
+.stroop-word {
+  font-family: var(--font-display); font-size: 4rem; font-weight: 300;
+  text-align: center; margin: 32px 0; text-transform: uppercase;
+}
+.color-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.color-btn {
+  padding: 14px 28px; border-radius: var(--radius);
+  border: 2px solid transparent; cursor: pointer;
+  font-family: var(--font-body); font-size: 0.85rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s;
+}
+
+/* ATTENTION */
+.attention-grid { display: grid; grid-template-columns: repeat(10, 32px); gap: 4px; margin: 24px 0; }
+.att-cell { width: 32px; height: 32px; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; cursor: pointer; }
+
+/* STATS */
+.stat-row { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+.mini-stat { text-align: center; }
+.mini-stat-val { font-family: var(--font-display); font-size: 2rem; font-weight: 300; color: var(--accent); }
+
+/* MEDITATION */
+.meditation-section {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.meditation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+@media(max-width:800px){ .meditation-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:500px){ .meditation-grid { grid-template-columns: 1fr; } }
+.meditation-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.meditation-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+}
+.meditation-icon { font-size: 3rem; margin-bottom: 12px; }
+.meditation-title { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 8px; }
+.meditation-duration { font-size: 0.7rem; color: var(--accent2); margin-bottom: 12px; }
+.meditation-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+/* FORTRESS (Внутрішня фортеця) */
+.fortress-step {
+  background: var(--surface2);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.fortress-step h4 {
+  font-family: var(--font-display);
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><span>◈</span> PsyDoc</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="diagnostics.html">Діагностика</a></li>
+    <li><a href="therapy.html">МАК-карти</a></li>
+    <li><a href="education.html">Освіта</a></li>
+    <li><a href="training.html" class="active">Тренування</a></li>
+    <li><a href="profile.html">👤 Профіль</a></li>
+    <li><a href="chat.html">🤖 AI-чат</a></li>
+    <li><a href="journal.html">📔 Щоденник</a></li>
+    <li><a href="book.html">📖 Книга</a></li>
+    <li><a href="blog.html">📝 Блог</a></li>
+    <li><a href="courses.html">🎓 Курси</a></li>
+    <li><a href="sessions.html">💬 Сесії</a></li>
+    <li><a href="resources.html">📚 Ресурси</a></li>
+    <li><a href="about.html">ℹ️ Про нас</a></li>
+    <li><a href="crisis.html" style="color:#ff5555;">🆘 Кризова</a></li>
+  </ul>
+  <div class="nav-right"><span>Доступів:</span><span class="nav-badge" id="nav-balance">0</span></div>
+</nav>
+
+<div class="page-wrap">
+<section class="section">
+<div class="container">
+
+  <div id="ex-list">
+    <div class="eyebrow gap-16">Тренування мозку</div>
+    <h1 class="title gap-16">Когнітивні вправи</h1>
+    <p class="lead gap-40">Розвивай увагу, пам'ять і швидкість обробки інформації. Всі вправи — безкоштовно. Різні рівні складності.</p>
+    <div class="exercises-grid">
+      <div class="ex-card" onclick="startEx('schulte')">
+        <div class="ex-icon">🔢</div>
+        <div class="ex-name">Таблиці Шульте</div>
+        <p class="ex-desc">Знайди числа від 1 до 25 по порядку. Тренує периферійний зір та концентрацію</p>
+        <span class="difficulty easy">⭐ Легкий</span>
+      </div>
+      <div class="ex-card" onclick="startEx('schulte-hard')">
+        <div class="ex-icon">🔢🔢</div>
+        <div class="ex-name">Таблиці Шульте PRO</div>
+        <p class="ex-desc">Таблиця 7x7 (49 чисел) — для просунутих</p>
+        <span class="difficulty hard">⭐⭐⭐ Складний</span>
+      </div>
+      <div class="ex-card" onclick="startEx('memory')">
+        <div class="ex-icon">🧩</div>
+        <div class="ex-name">Гра на пам'ять</div>
+        <p class="ex-desc">Знайди пари однакових карток. Тренує короткочасну пам'ять</p>
+        <span class="difficulty easy">⭐ Легкий</span>
+      </div>
+      <div class="ex-card" onclick="startEx('memory-hard')">
+        <div class="ex-icon">🧩🧩</div>
+        <div class="ex-name">Гра на пам'ять PRO</div>
+        <p class="ex-desc">6x4 сітка (24 картки) — 12 пар</p>
+        <span class="difficulty hard">⭐⭐⭐ Складний</span>
+      </div>
+      <div class="ex-card" onclick="startEx('stroop')">
+        <div class="ex-icon">🌈</div>
+        <div class="ex-name">Ефект Струпа</div>
+        <p class="ex-desc">Назви колір тексту, не читаючи слово. Класична вправа на когнітивний контроль</p>
+        <span class="difficulty medium">⭐⭐ Середній</span>
+      </div>
+      <div class="ex-card" onclick="startEx('attention')">
+        <div class="ex-icon">🎯</div>
+        <div class="ex-name">Концентрація</div>
+        <p class="ex-desc">Знайди всі цифри 5 серед подібних символів</p>
+        <span class="difficulty easy">⭐ Легкий</span>
+      </div>
+      <div class="ex-card" onclick="startEx('sequence')">
+        <div class="ex-icon">⚡</div>
+        <div class="ex-name">Послідовність</div>
+        <p class="ex-desc">Запам'ятай та відтвори послідовність символів</p>
+        <span class="difficulty medium">⭐⭐ Середній</span>
+      </div>
+      <div class="ex-card" onclick="startEx('sequence-hard')">
+        <div class="ex-icon">⚡⚡</div>
+        <div class="ex-name">Послідовність PRO</div>
+        <p class="ex-desc">Довша послідовність, менше часу на запам'ятовування</p>
+        <span class="difficulty hard">⭐⭐⭐ Складний</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- МЕДИТАЦІЇ -->
+  <div class="meditation-section">
+    <div class="eyebrow gap-16">Практики</div>
+    <h2 class="title gap-16">Медитації та заспокійливі аудіо</h2>
+    <p class="lead gap-40">Для відновлення внутрішньої рівноваги, зняття стресу та глибокого розслаблення</p>
+    
+    <div class="meditation-grid" id="meditation-grid"></div>
+  </div>
+
+  <!-- ВПРАВА "ВНУТРІШНЯ ФОРТЕЦЯ" -->
+  <div class="meditation-section">
+    <div class="eyebrow gap-16">Глибинна практика</div>
+    <h2 class="title gap-16">🏰 Внутрішня фортеця</h2>
+    <p class="lead gap-40">Безпечне місце + Кокон — техніка для створення внутрішнього захисту</p>
+    
+    <div id="fortress-content">
+      <div class="fortress-step">
+        <h4>📋 Що знадобиться:</h4>
+        <ul style="color: var(--text-muted);">
+          <li>Чистий аркуш паперу А4</li>
+          <li>Кольорові олівці або ручки</li>
+          <li>Тиха, заспокійлива музика (можна зі звуками природи)</li>
+          <li>Приглушене світло</li>
+          <li>20-25 хвилин вільного часу</li>
+        </ul>
+      </div>
+
+      <div class="fortress-step">
+        <h4>🫂 Крок 1: Тілесний вхід</h4>
+        <p>Обійміть себе міцно за плечі. Зробіть глибокий вдих животом і повільний видих. Відчуйте межі свого тіла. Погладьте себе по руках, ніби змахуєте втому. Повторіть собі: <em>"Я тут. Я в безпеці"</em>.</p>
+      </div>
+
+      <div class="fortress-step">
+        <h4>🌅 Крок 2: Безпечне місце</h4>
+        <p>Заплющіть очі. Уявіть місце, де вам абсолютно безпечно. Це може бути берег річки, затишна кімната з каміном, лісова галявина... Озирніться навколо. Що ви бачите? Які звуки чуєте? Які запахи відчуваєте?</p>
+        <p>Знайдіть найзручнішу точку і сядьте або ляжте там. Відчуйте, як це місце приймає вашу вагу. Тут тихо. Тут спокійно.</p>
+      </div>
+
+      <div class="fortress-step">
+        <h4>🥚 Крок 3: Створення Кокона</h4>
+        <p>Уявіть, що цей спокій починає матеріалізуватися навколо вашого тіла. Він огортає вас з усіх боків — над головою, під ногами, за спиною — формуючи м'який, теплий, захисний кокон.</p>
+        <p><strong>Якого кольору цей кокон?</strong> Золотавий, як сонячне світло? М'яко-блакитний, як вечірнє небо? Затишно-зелений, як лісовий мох?</p>
+        <p>Цей кокон — ваш кордон із зовнішнім світом. Жодне гостре слово, жодна тривожна новина чи чужа претензія не можуть пробити ці стіни без вашого дозволу.</p>
+        <p><strong>Запам'ятайте це відчуття затишку та захищеності.</strong></p>
+      </div>
+
+      <div class="fortress-step">
+        <h4>🎨 Крок 4: Малюнок "Мій захист"</h4>
+        <p>Візьміть аркуш паперу та олівці. Намалюйте в центрі себе (можна просто силует). А навколо себе намалюйте той самий кокон, який ви щойно бачили.</p>
+        <ul style="color: var(--text-muted);">
+          <li>Використовуйте ті кольори, які ви уявляли</li>
+          <li>Зробіть стіни кокона такими, якими вони мають бути — товстими, м'якими чи дзеркальними</li>
+          <li>Напишіть усередині кокона одне слово, яке описує ваш стан (наприклад: "тиша", "сила", "спокій")</li>
+        </ul>
+      </div>
+
+      <div class="fortress-step">
+        <h4>🛡️ Крок 5: Як використовувати в житті</h4>
+        <p>Заберіть цей малюнок із собою. Покладіть його там, де будете бачити найчастіше: на робочий стіл, у щоденник або зробіть фото на заставку телефону.</p>
+        <p><strong>Як це працює:</strong> Завтра, коли ви опинитеся в епіцентрі метушні або почуєте неприємне зауваження, достатньо лише на секунду згадати колір вашого кокона. Ваш мозок миттєво зчитає цей "код" і поверне вам той стан безпеки та спокою.</p>
+        <p>Ваш кокон — це непорушна межа. Навіть якщо хтось поруч підвищує голос чи виплескує свій негатив — цей звук не долітає до вашого серця. Ви бачите емоцію іншої людини, але не впускаєте її всередину.</p>
+      </div>
+
+      <button class="btn btn-primary" onclick="saveFortressDrawing()">✅ Я виконав(ла) цю практику</button>
+    </div>
+  </div>
+
+  <!-- RUNNER -->
+  <div id="ex-runner" style="display:none;">
+    <div style="margin-bottom:32px;">
+      <button class="btn btn-sm btn-ghost" onclick="backToExList()">← До вправ</button>
+    </div>
+    <div id="ex-content"></div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<script src="app.js"></script>
+<script>
+let currentEx = null;
+let exTimer = null;
+
+function backToExList() {
+  clearInterval(exTimer);
+  document.getElementById('ex-list').style.display = 'block';
+  document.getElementById('ex-runner').style.display = 'none';
+}
+
+function startEx(id) {
+  currentEx = id;
+  document.getElementById('ex-list').style.display = 'none';
+  document.getElementById('ex-runner').style.display = 'block';
+  clearInterval(exTimer);
+  const fns = { 
+    schulte: () => initSchulte(5), 
+    'schulte-hard': () => initSchulte(7),
+    memory: () => initMemory(8, 4),
+    'memory-hard': () => initMemory(12, 4),
+    stroop: initStroop, 
+    attention: initAttention, 
+    sequence: () => initSequence('normal'),
+    'sequence-hard': () => initSequence('hard')
+  };
+  fns[id]?.();
+}
+
+// ========== SCHULTE ==========
+let schulteNext = 1, schulteStart = 0, schulteSize = 5, schulteErrors = 0;
+
+function initSchulte(size) {
+  schulteSize = size;
+  schulteNext = 1;
+  schulteErrors = 0;
+  const total = size * size;
+  const nums = Array.from({length: total}, (_,i) => i+1).sort(() => Math.random()-0.5);
+  const c = document.getElementById('ex-content');
+  c.innerHTML = `
+    <div class="eyebrow gap-16">Таблиці Шульте ${size}x${size}</div>
+    <h2 class="title" style="margin-bottom:8px;">Знайди <span id="s-next" style="color:var(--accent);">1</span></h2>
+    <div class="stat-row">
+      <div class="mini-stat"><div class="mini-stat-val" id="s-time">0.0</div><div class="mini-stat-lbl">секунд</div></div>
+      <div class="mini-stat"><div class="mini-stat-val" id="s-errors">0</div><div class="mini-stat-lbl">помилок</div></div>
+    </div>
+    <div style="text-align:center;">
+      <div class="schulte-table" style="grid-template-columns: repeat(${size}, 72px);" id="schulte-grid">
+        ${nums.map(n => `<div class="schulte-cell" id="sc-${n}" onclick="clickSchulte(${n})">${n}</div>`).join('')}
+      </div>
+    </div>`;
+  schulteStart = Date.now();
+  exTimer = setInterval(() => {
+    document.getElementById('s-time').textContent = ((Date.now()-schulteStart)/1000).toFixed(1);
+  }, 100);
+  window.clickSchulte = (n) => {
+    if (n === schulteNext) {
+      document.getElementById('sc-'+n).classList.add('correct');
+      schulteNext++;
+      document.getElementById('s-next').textContent = schulteNext <= schulteSize*schulteSize ? schulteNext : '✓';
+      if (schulteNext > schulteSize*schulteSize) {
+        clearInterval(exTimer);
+        const t = ((Date.now()-schulteStart)/1000).toFixed(1);
+        setTimeout(() => showSchulteResult(t, schulteErrors), 300);
+      }
+    } else {
+      schulteErrors++;
+      document.getElementById('s-errors').textContent = schulteErrors;
+      const el = document.getElementById('sc-'+n);
+      el.classList.add('wrong');
+      setTimeout(() => el.classList.remove('wrong'), 400);
+    }
+  };
+}
+
+function showSchulteResult(time, errors) {
+  let rating = time < (schulteSize===5?40:90) ? '⭐⭐⭐ Відмінно' : time < (schulteSize===5?60:120) ? '⭐⭐ Добре' : '⭐ Тренуйся ще';
+  document.getElementById('ex-content').innerHTML += `
+    <div style="margin-top:28px; background:var(--surface); border:1px solid var(--border-accent); border-radius:4px; padding:28px; text-align:center;">
+      <div style="font-family:var(--font-display); font-size:2rem; color:var(--accent2);">Готово!</div>
+      <p>${rating} · Час: ${time}с · Помилок: ${errors}</p>
+      <button class="btn btn-primary" onclick="initSchulte(${schulteSize})">Ще раз</button>
+    </div>`;
+}
+
+// ========== MEMORY ==========
+let memCards = [], memFlipped = [], memMatched = 0, memMoves = 0;
+const MEM_EMOJIS = ['🌊','🔥','🌙','⭐','🦋','🌺','🎯','💎','🕊️','🌳','💧','🪶'];
+
+function initMemory(pairsCount, cols=4) {
+  const usedEmojis = MEM_EMOJIS.slice(0, pairsCount);
+  const cards = [...usedEmojis, ...usedEmojis].sort(() => Math.random()-0.5);
+  memCards = cards.map((e,i) => ({ id:i, emoji:e, matched:false, revealed:false }));
+  memFlipped = []; memMatched = 0; memMoves = 0;
+  const rows = Math.ceil(cards.length / cols);
+  const c = document.getElementById('ex-content');
+  c.innerHTML = `
+    <div class="eyebrow gap-16">Гра на пам'ять (${pairsCount} пар)</div>
+    <div class="stat-row">
+      <div class="mini-stat"><div class="mini-stat-val" id="m-moves">0</div><div class="mini-stat-lbl">ходів</div></div>
+      <div class="mini-stat"><div class="mini-stat-val" id="m-matched">0</div><div class="mini-stat-lbl">пар знайдено</div></div>
+    </div>
+    <div style="text-align:center; overflow-x:auto;">
+      <div class="memory-grid" style="grid-template-columns: repeat(${cols}, 80px);" id="mem-grid">
+        ${memCards.map(c => `<div class="mem-cell hidden-card" id="mc-${c.id}" onclick="flipMem(${c.id})"> </div>`).join('')}
+      </div>
+    </div>`;
+  window.flipMem = (id) => {
+    if (memFlipped.length >= 2) return;
+    const card = memCards[id];
+    if (card.matched || card.revealed) return;
+    card.revealed = true;
+    const el = document.getElementById('mc-'+id);
+    el.classList.remove('hidden-card');
+    el.classList.add('revealed');
+    el.textContent = card.emoji;
+    memFlipped.push(id);
+    if (memFlipped.length === 2) {
+      memMoves++;
+      document.getElementById('m-moves').textContent = memMoves;
+      const [a, b] = memFlipped;
+      if (memCards[a].emoji === memCards[b].emoji) {
+        memCards[a].matched = memCards[b].matched = true;
+        document.getElementById('mc-'+a).classList.add('matched');
+        document.getElementById('mc-'+b).classList.add('matched');
+        memFlipped = [];
+        memMatched++;
+        document.getElementById('m-matched').textContent = memMatched;
+        if (memMatched === pairsCount) {
+          setTimeout(() => {
+            document.getElementById('ex-content').innerHTML += `<div style="margin-top:24px; text-align:center;"><div style="font-size:2rem;">🎉 Всі пари!</div><p>Ходів: ${memMoves}</p><button class="btn btn-primary" onclick="initMemory(${pairsCount})">Знову</button></div>`;
+          }, 300);
+        }
+      } else {
+        setTimeout(() => {
+          [a,b].forEach(id => {
+            memCards[id].revealed = false;
+            const el = document.getElementById('mc-'+id);
+            el.classList.remove('revealed');
+            el.classList.add('hidden-card');
+            el.textContent = ' ';
+          });
+          memFlipped = [];
+        }, 900);
+      }
+    }
+  };
+}
+
+// ========== STROOP ==========
+const STROOP_DATA = [
+  {word:'ЧЕРВОНИЙ',color:'#e74c3c',name:'червоний'},
+  {word:'СИНІЙ',color:'#3498db',name:'синій'},
+  {word:'ЗЕЛЕНИЙ',color:'#2ecc71',name:'зелений'},
+  {word:'ЖОВТИЙ',color:'#f1c40f',name:'жовтий'},
+  {word:'ФІОЛЕТОВИЙ',color:'#9b59b6',name:'фіолетовий'},
+];
+let stroopCurrent, stroopScore = 0, stroopTotal = 0;
+
+function initStroop() {
+  stroopScore = 0; stroopTotal = 0;
+  const c = document.getElementById('ex-content');
+  c.innerHTML = `
+    <div class="eyebrow gap-16">Ефект Струпа</div>
+    <h2 class="title">Назви <em>КОЛІР</em>, а не слово</h2>
+    <div class="stat-row">
+      <div class="mini-stat"><div class="mini-stat-val" id="st-score">0</div><div class="mini-stat-lbl">правильно</div></div>
+      <div class="mini-stat"><div class="mini-stat-val" id="st-total">0</div><div class="mini-stat-lbl">всього</div></div>
+    </div>
+    <div id="stroop-word-wrap"></div>
+    <div class="color-btns" id="stroop-btns">
+      ${STROOP_DATA.map(s => `<button class="color-btn" style="background:${s.color}20; border-color:${s.color}; color:${s.color};" onclick="answerStroop('${s.name}')">${s.name}</button>`).join('')}
+    </div>`;
+  nextStroop();
+}
+
+function nextStroop() {
+  const word = STROOP_DATA[Math.floor(Math.random()*STROOP_DATA.length)];
+  let colorEl;
+  do { colorEl = STROOP_DATA[Math.floor(Math.random()*STROOP_DATA.length)]; }
+  while (colorEl.name === word.name && Math.random() > 0.3);
+  stroopCurrent = colorEl.name;
+  document.getElementById('stroop-word-wrap').innerHTML = `<div class="stroop-word" style="color:${colorEl.color};">${word.word}</div>`;
+}
+
+function answerStroop(colorName) {
+  stroopTotal++;
+  const correct = colorName === stroopCurrent;
+  if (correct) stroopScore++;
+  document.getElementById('st-score').textContent = stroopScore;
+  document.getElementById('st-total').textContent = stroopTotal;
+  if (stroopTotal >= 10) {
+    const pct = Math.round(stroopScore/stroopTotal*100);
+    setTimeout(() => {
+      document.getElementById('ex-content').innerHTML += `<div style="margin-top:20px; text-align:center;"><div style="font-size:2rem;">Результат: ${pct}%</div><button class="btn btn-primary" onclick="initStroop()">Ще раз</button></div>`;
+    }, 300);
+  } else {
+    setTimeout(nextStroop, 600);
+  }
+}
+
+// ========== ATTENTION ==========
+function initAttention() {
+  const SIZE = 80;
+  const TARGET = 5;
+  const DISTRACTORS = [6,9,8,3];
+  let found = 0, total = 0, errors = 0;
+  const cells = Array.from({length: SIZE}, () => {
+    const isTarget = Math.random() < 0.2;
+    const val = isTarget ? TARGET : DISTRACTORS[Math.floor(Math.random()*DISTRACTORS.length)];
+    return { val, isTarget };
+  });
+  total = cells.filter(c => c.isTarget).length;
+  const c = document.getElementById('ex-content');
+  c.innerHTML = `
+    <div class="eyebrow gap-16">Концентрація уваги</div>
+    <h2 class="title">Знайди всі цифри <span style="color:var(--accent);">5</span></h2>
+    <p>Всього їх: ${total}</p>
+    <div class="stat-row">
+      <div class="mini-stat"><div class="mini-stat-val" id="att-found">0</div><div class="mini-stat-lbl">знайдено</div></div>
+      <div class="mini-stat"><div class="mini-stat-val" id="att-err">0</div><div class="mini-stat-lbl">помилок</div></div>
+    </div>
+    <div class="attention-grid" id="att-grid">
+      ${cells.map((cell, i) => `<div class="att-cell" id="att-${i}" style="background:hsl(${Math.random()*30+200}, 20%, 20%);" onclick="clickAtt(${i}, ${cell.isTarget})">${cell.val}</div>`).join('')}
+    </div>`;
+  window.clickAtt = (i, isTarget) => {
+    const el = document.getElementById('att-'+i);
+    if (el.style.pointerEvents === 'none') return;
+    el.style.pointerEvents = 'none';
+    if (isTarget) {
+      found++;
+      el.style.background = 'rgba(109,222,192,0.15)';
+      el.style.color = 'var(--accent2)';
+      document.getElementById('att-found').textContent = found;
+      if (found === total) {
+        setTimeout(() => {
+          document.getElementById('ex-content').innerHTML += `<div style="margin-top:20px; text-align:center;"><div style="font-size:2rem;">✓ Всі знайдені!</div><p>Помилок: ${errors}</p><button class="btn btn-primary" onclick="initAttention()">Знову</button></div>`;
+        }, 300);
+      }
+    } else {
+      errors++;
+      el.style.background = 'rgba(255,107,107,0.12)';
+      el.style.color = 'var(--red)';
+      document.getElementById('att-err').textContent = errors;
+      setTimeout(() => {
+        el.style.background = '';
+        el.style.color = 'var(--text-muted)';
+        el.style.pointerEvents = '';
+      }, 500);
+    }
+  };
+}
+
+// ========== SEQUENCE ==========
+const SEQ_SYMBOLS = ['★','◆','●','▲','■','◈','✦','❋'];
+let seqLevel = 1, seqSequence = [], seqInput = [], seqPhase = 'show';
+
+function initSequence(difficulty) {
+  seqLevel = difficulty === 'hard' ? 3 : 1;
+  seqSequence = []; seqInput = [];
+  const c = document.getElementById('ex-content');
+  c.innerHTML = `
+    <div class="eyebrow gap-16">Послідовність</div>
+    <h2 class="title">Рівень <span id="seq-level" style="color:var(--accent);">${seqLevel}</span></h2>
+    <div id="seq-display" style="min-height:60px; text-align:center; margin:20px 0; font-size:3rem;"></div>
+    <div style="display:grid; grid-template-columns: repeat(4,72px); gap:8px; justify-content:center;" id="seq-btns">
+      ${SEQ_SYMBOLS.map(s => `<button class="schulte-cell" onclick="inputSeq('${s}')">${s}</button>`).join('')}
+    </div>`;
+  nextSeqRound();
+}
+
+function nextSeqRound() {
+  const length = Math.min(seqLevel + 2, 12);
+  seqSequence = Array.from({length}, () => SEQ_SYMBOLS[Math.floor(Math.random()*SEQ_SYMBOLS.length)]);
+  seqInput = []; seqPhase = 'show';
+  document.getElementById('seq-level').textContent = seqLevel;
+  document.getElementById('seq-btns').style.pointerEvents = 'none';
+  showSeqAnimation();
+}
+
+function showSeqAnimation() {
+  const display = document.getElementById('seq-display');
+  let i = 0;
+  const interval = setInterval(() => {
+    display.textContent = seqSequence[i];
+    setTimeout(() => { display.textContent = '?'; }, 600);
+    i++;
+    if (i >= seqSequence.length) {
+      clearInterval(interval);
+      setTimeout(() => {
+        display.textContent = '⭐ Запам\'ятали?';
+        document.getElementById('seq-btns').style.pointerEvents = '';
+        seqPhase = 'input';
+      }, 800);
+    }
+  }, 800);
+}
+
+function inputSeq(sym) {
+  if (seqPhase !== 'input') return;
+  seqInput.push(sym);
+  if (seqInput.length === seqSequence.length) {
+    seqPhase = 'check';
+    const correct = seqInput.every((s,i) => s === seqSequence[i]);
+    if (correct) {
+      seqLevel++;
+      setTimeout(nextSeqRound, 1200);
+    } else {
+      document.getElementById('seq-display').innerHTML = `Помилка! Послідовність: ${seqSequence.join(' ')}`;
+      setTimeout(() => {
+        document.getElementById('ex-content').innerHTML += `<div style="margin-top:20px; text-align:center;"><div style="font-size:2rem;">Рівень ${seqLevel}</div><button class="btn btn-primary" onclick="initSequence('normal')">Ще раз</button></div>`;
+      }, 2000);
+    }
+  }
+}
+
+// ========== МЕДИТАЦІЇ ==========
+const MEDITATIONS = [
+  { icon: "🌊", title: "Звуки океану", duration: "15 хв", desc: "Заспокійливі хвилі для глибокого розслаблення", type: "music", url: "#" },
+  { icon: "🌲", title: "Лісова тиша", duration: "20 хв", desc: "Шепіт листя, спів птахів, легкий вітер", type: "music", url: "#" },
+  { icon: "🎵", title: "Глибокий спокій", duration: "30 хв", desc: "Медитативна музика для сну та відновлення", type: "music", url: "#" },
+  { icon: "🧘", title: "Дихання 4-7-8", duration: "10 хв", desc: "Голосова медитація з технікою дихання", type: "voice", url: "#", hasVoice: true },
+  { icon: "🕯️", title: "Безпечне місце", duration: "20 хв", desc: "Голосова медитація для створення внутрішньої опори", type: "voice", url: "#", hasVoice: true },
+  { icon: "🛡️", title: "Внутрішня фортеця", duration: "25 хв", desc: "Голосова медитація (кокон + безпечне місце)", type: "voice", url: "#", hasVoice: true }
+];
+
+function renderMeditations() {
+  const grid = document.getElementById('meditation-grid');
+  if (!grid) return;
+  grid.innerHTML = MEDITATIONS.map(m => `
+    <div class="meditation-card" onclick="playMeditation('${m.title}', '${m.type}', ${m.hasVoice || false})">
+      <div class="meditation-icon">${m.icon}</div>
+      <div class="meditation-title">${m.title}</div>
+      <div class="meditation-duration">⏱ ${m.duration}</div>
+      <p class="meditation-desc">${m.desc}</p>
+      <span class="badge ${m.type === 'voice' ? 'badge-accent' : 'badge-green'}" style="margin-top:12px;">${m.type === 'voice' ? '🎤 З голосом' : '🎵 Музика'}</span>
+    </div>
+  `).join('');
+}
+
+function playMeditation(title, type, hasVoice) {
+  showToast(`🎧 Відтворення: ${title}. Аудіо буде доступно найближчим часом.`);
+}
+
+function saveFortressDrawing() {
+  showToast('✅ Дякуємо! Ваша практика збережена. Ви можете повернутись до неї будь-коли.');
+  let fortressPractices = JSON.parse(localStorage.getItem('fortressPractices') || '[]');
+  fortressPractices.push({ date: new Date().toISOString() });
+  localStorage.setItem('fortressPractices', JSON.stringify(fortressPractices));
+}
+
+renderMeditations();
+</script>
+</body>
+</html>

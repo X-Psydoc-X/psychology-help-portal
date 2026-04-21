@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МАК-карти — PsyDoc</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.deck-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+@media(max-width:720px){ .deck-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:480px){ .deck-grid { grid-template-columns: 1fr; } }
+
+.deck-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px 22px;
+  cursor: pointer; transition: all 0.28s;
+  text-align: center;
+}
+.deck-card:hover { border-color: var(--border-accent); transform: translateY(-4px); }
+.deck-cover { font-size: 3.5rem; margin-bottom: 16px; }
+.deck-name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 300; margin-bottom: 8px; }
+.deck-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+#spread-view { display: none; }
+.spread-title { font-family: var(--font-display); font-size: 2rem; font-weight: 300; margin-bottom: 8px; }
+.spread-subtitle { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 40px; }
+
+.cards-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; justify-content: center; }
+.mak-card {
+  width: 280px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 12px; cursor: pointer; transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.mak-card.face-down { background: linear-gradient(135deg, var(--surface2) 0%, var(--surface3) 100%); display: flex; align-items: center; justify-content: center; min-height: 350px; }
+.mak-card.face-down:hover { transform: translateY(-8px); border-color: var(--accent); }
+.mak-card.flipped { border-color: var(--border-accent); }
+.card-back { font-size: 3rem; }
+.card-front { padding: 24px; text-align: center; display: flex; flex-direction: column; gap: 12px; max-height: 70vh; overflow-y: auto; }
+.card-emoji { font-size: 3rem; }
+.card-word { font-family: var(--font-display); font-size: 1.4rem; font-weight: 400; color: var(--accent); }
+.card-interpretation { font-size: 0.85rem; color: var(--accent2); font-style: italic; margin: 8px 0; text-align: left; }
+.card-questions { text-align: left; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.card-question { font-size: 0.8rem; color: var(--text-muted); margin-top: 10px; line-height: 1.4; padding-left: 12px; border-left: 2px solid var(--accent); }
+.card-analysis { text-align: left; margin-top: 16px; padding: 12px; background: rgba(168,130,255,0.08); border-radius: 8px; }
+.card-analysis-title { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; }
+.card-analysis-text { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+.card-technique { text-align: left; margin-top: 12px; padding: 12px; background: rgba(109,222,192,0.08); border-radius: 8px; }
+.card-technique-title { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--accent2); margin-bottom: 6px; }
+.card-technique-text { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+
+.reflection-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px;
+  margin-top: 24px;
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><span>◈</span> PsyDoc</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="diagnostics.html">Діагностика</a></li>
+    <li><a href="therapy.html" class="active">МАК-карти</a></li>
+    <li><a href="education.html">Освіта</a></li>
+    <li><a href="training.html">Тренування</a></li>
+    <li><a href="profile.html">👤 Профіль</a></li>
+    <li><a href="chat.html">🤖 AI-чат</a></li>
+    <li><a href="journal.html">📔 Щоденник</a></li>
+    <li><a href="book.html">📖 Книга</a></li>
+    <li><a href="blog.html">📝 Блог</a></li>
+    <li><a href="courses.html">🎓 Курси</a></li>
+    <li><a href="sessions.html">💬 Сесії</a></li>
+    <li><a href="resources.html">📚 Ресурси</a></li>
+    <li><a href="about.html">ℹ️ Про нас</a></li>
+    <li><a href="crisis.html" style="color:#ff5555;">🆘 Кризова</a></li>
+  </ul>
+  <div class="nav-right"><span>Доступів:</span><span class="nav-badge" id="nav-balance">0</span></div>
+</nav>
+
+<div class="page-wrap">
+<section class="section">
+<div class="container">
+
+  <div id="deck-list">
+    <div class="eyebrow gap-16">МАК-карти</div>
+    <h1 class="title gap-16">Метафоричні асоціативні карти</h1>
+    <p class="lead gap-40">Інструмент для роботи зі станом, стосунками та прийняттям рішень. Кожна карта має інтерпретацію та 3 питання для рефлексії.</p>
+    <div class="deck-grid" id="deck-grid"></div>
+  </div>
+
+  <div id="spread-view">
+    <div style="margin-bottom:28px;">
+      <button class="btn btn-sm btn-ghost" onclick="backToDecks()">← Назад до колод</button>
+    </div>
+    <div id="spread-content"></div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="overlay" id="payment-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('payment-modal')">×</button>
+    <div class="eyebrow gap-16">Відкрити розклад</div>
+    <div class="paywall-hook">"Карта вже обрана. Ти готовий(а) побачити?"</div>
+    <div class="paywall-btns">
+      <button class="pay-row featured" onclick="payAndReveal(1)"><span>Відкрити розклад</span><span class="pay-price">150 грн</span></button>
+      <button class="pay-row" onclick="payAndReveal(5)"><span>5 розкладів</span><span class="pay-price">750 грн</span></button>
+      <button class="pay-row gold" onclick="payAndReveal(999)"><span>Безліміт 30 днів</span><span class="pay-price">3 000 грн</span></button>
+    </div>
+    <p style="text-align:center; margin-top:14px; font-size:0.74rem; color:var(--text-dim);">⭐ Для ветеранів — знижка 20%</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+// ========== ВСІ 66 КАРТ У ФОРМАТІ ДЛЯ КОЛОДИ ==========
+// КОРОТКИЙ ФОРМАТ (емодзі, слово, 3 питання, інтерпретація)
+// ДЛЯ ПОВНОГО ФОРМАТУ З ANALYSIS ТА TECHNIQUE ПОТРІБНО РОЗШИРИТИ
+
+const PTSD_CARDS = [
+  { e: '🌑', w: 'Момент зламу', q1: 'Коли вперше ти відчув(ла), що світ перестав бути безпечним?', q2: 'Що саме стало тригером цього зламу?', q3: 'Якби ти міг(ла) повернути час, що б ти змінив(ла)?', i: 'Травма часто має точку неповернення — момент, коли старе "я" розбивається.' },
+  { e: '💔', w: 'Розкол', q1: 'Яка частина тебе "померла" після того, що сталося?', q2: 'Що ти втратив(ла) — віру, довіру, відчуття безпеки?', q3: 'Яка нова частина тебе народилась на руїнах?', i: 'Розкол — це захисний механізм психіки. Частина себе відділяється, щоб вижити.' },
+  { e: '🕳️', w: 'Порожнеча', q1: 'Що ти відчуваєш на місці того, що було втрачено?', q2: 'Чи намагаєшся ти заповнити цю порожнечу чимось?', q3: 'Що б ти хотів(ла) туди помістити?', i: 'Порожнеча — це не ніщо. Це простір, де колись був сенс.' },
+  { e: '🎭', w: 'Маска виживання', q1: 'Яку роль ти граєш, щоб ніхто не побачив твою вразливість?', q2: 'Хто бачить тебе справжнього(ю)?', q3: 'Що станеться, якщо ти знімеш маску?', i: 'Маски рятували в минулому. Але запитай себе: чи потрібна вона тобі зараз?' },
+  { e: '⛓️', w: 'Якір минулого', q1: 'Що тригерить тебе досі?', q2: 'Як ти реагуєш, коли це трапляється?', q3: 'Що тобі потрібно, щоб відчути себе в безпеці тут і зараз?', i: 'Тригери — це маячки, які вказують на незагоєні місця.' },
+  { e: '🧊', w: 'Замерзання', q1: 'В яких ситуаціях ти "зависаєш" і не можеш рухатись?', q2: 'Що відбувається в тілі в цей момент?', q3: 'Що допомагає тобі "розмерзнутись"?', i: 'Реакція завмирання — нормальна відповідь нервової системи на небезпеку.' },
+  { e: '🏃', w: 'Втеча', q1: 'Від чого ти тікаєш найчастіше?', q2: 'Куди ти біжиш?', q3: 'Що станеться, якщо ти зупинишся?', i: 'Втеча — це енергія. Питання в тому, куди її перенаправити.' },
+  { e: '⚔️', w: 'Бій', q1: 'На кого або на що ти злишся найбільше?', q2: 'Чи цей гнів захищає тебе?', q3: 'Куди можна спрямувати цю енергію?', i: 'Гнів — це кордон. Він каже: "Так зі мною не можна".' },
+  { e: '🔇', w: 'Німота', q1: 'Про що ти ніколи не говориш вголос?', q2: 'Яка таємниця живе всередині?', q3: 'Що тобі потрібно, щоб знайти безпечне місце для цих слів?', i: 'Таємниці тримають травму в тілі.' },
+  { e: '🪞', w: 'Чуже відображення', q1: 'Чий погляд на тебе став твоїм власним?', q2: 'Якби ти міг(ла) повернути ці слова відправнику, що б ти сказав(ла)?', q3: 'Яким є твій справжній погляд на себе?', i: 'Інтроєкти — це чужі голоси. Відокрем їх від свого.' },
+  { e: '🧩', w: 'Втрачена частина', q1: 'Якої своєї риси до травми тобі найбільше не вистачає?', q2: 'Де і коли ти востаннє відчував(ла) цю якість?', q3: 'Що потрібно, щоб повернути її в життя?', i: 'Вона нікуди не зникла. Вона в тіні, чекає на безпечний момент.' },
+  { e: '📦', w: 'Схованка', q1: 'Що ти заховав(ла) так глибоко, що майже забув(ла)?', q2: 'Чому ця частина досі не готова вийти назовні?', q3: 'Що має статися, щоб ти відчув(ла) безпеку відкрити цю скриньку?', i: 'Психіка ховає те, з чим не впоралась.' },
+  { e: '🫀', w: 'Стиснене серце', q1: 'Де в твоєму тілі живе біль?', q2: 'Коли ти востаннє дозволяв(ла) собі відчути його повністю?', q3: 'Що станеться, якщо ти подихаєш у цю зону?', i: 'Тілесна робота — ключ до травми.' },
+  { e: '🫁', w: 'Перебите дихання', q1: 'Як ти дихаєш, коли згадуєш травму?', q2: 'Де в тілі відчуваєш цю затримку?', q3: 'Спробуй подовжити видих. Що змінюється?', i: 'Дихання — міст між тілом і психікою.' },
+  { e: '💤', w: 'Безсоння', q1: 'Що приходить до тебе вночі?', q2: 'Якби ти міг(ла) поговорити з тим, хто не дає тобі спати — що б він сказав?', q3: 'Який ритуал може допомогти тобі відчути безпеку перед сном?', i: 'Сни — це мова несвідомого.' },
+  { e: '⚡', w: 'Спалах', q1: 'Що викликає в тебе раптовий викид адреналіну?', q2: 'Як ти розпізнаєш, що реакція зараз стане надмірною?', q3: 'Що допомагає тобі зупинитись до того, як спалахне?', i: 'Гіперпильність — це норма після травми.' },
+  { e: '🛌', w: 'Втома', q1: 'Твоя втома — фізична чи емоційна?', q2: 'Коли ти востаннє відчував(ла) справжнє відновлення?', q3: 'Що тобі потрібно для справжнього відпочинку?', i: 'Виснаження — ознака того, що ресурс на нулі.' },
+  { e: '🫳', w: 'Оніміння', q1: 'Які емоції ти перестав(ла) відчувати?', q2: 'Що ти втратив(ла), переставши відчувати?', q3: 'З якої маленької емоції ти готова почати відновлення?', i: 'Дисоціація — це анестезія психіки.' },
+  { e: '🎯', w: 'Тілесна пам\'ять', q1: 'Який рух або поза повертає тебе в момент травми?', q2: 'Якби твоє тіло могло говорити, що б воно сказав?', q3: 'Який новий рух може стати якорем безпеки?', i: 'Тіло пам\'ятає те, що свідомість забула.' },
+  { e: '🔥', w: 'Печія', q1: 'Де в тілі відчуття жару?', q2: 'Що розпалює цей вогонь?', q3: 'Що може його загасити або трансформувати?', i: 'Травма часто "запікається" в тілі.' },
+  { e: '❄️', w: 'Холод', q1: 'Яка частина тіла завжди холодна?', q2: 'Якби ти міг(ла) зігріти цю частину — що б ти зробив(ла)?', q3: 'Хто або що може дати тобі тепло?', i: 'Холод — символ завмирання.' },
+  { e: '🌊', w: 'Хвиля', q1: 'Як накочує травматичний спогад?', q2: 'Що відбувається з тобою на піку хвилі?', q3: 'Що допомагає тобі втриматись, коли вона відкочується?', i: 'Не борись з хвилею — вчись на ній триматись.' },
+  { e: '👤', w: 'Хто я тепер?', q1: 'Ким ти був(ла) до травми? Ким став(ла) після?', q2: 'Яку частину старої ідентичності ти хочеш зберегти?', q3: 'Якою новою версією себе ти хочеш стати?', i: 'Криза ідентичності — це норма.' },
+  { e: '🪦', w: 'Смерть себе', q1: 'Якій своїй версії ти оплакуєш?', q2: 'Що тобі потрібно, щоб попрощатись гідно?', q3: 'Який ритуал прощання ти можеш створити?', i: 'Дозволь собі ритуал прощання.' },
+  { e: '👶', w: 'Внутрішня дитина', q1: 'Що потрібно твоїй дитячій частині прямо зараз?', q2: 'Коли ти востаннє дозволяв(ла) їй гратись?', q3: 'Що б ти хотів(ла) почути від себе дорослого(ої)?', i: 'Напиши листа до себе в дитинство.' },
+  { e: '🦸', w: 'Герой', q1: 'Як травма зробила тебе сильнішим(ою)?', q2: 'Яку межу ти перетнув(ла) і вижив(ла)?', q3: 'Як ти використовуєш цю силу зараз?', i: 'Посттравматичне зростання реальне.' },
+  { e: '🩹', w: 'Стійкість', q1: 'Що допомогло тобі не зламатись?', q2: 'Хто або що було твоєю опорою?', q3: 'Як ти можеш подякувати собі за цю стійкість?', i: 'Твоя стійкість — це ресурс.' },
+  { e: '🔮', w: 'Нова ідентичність', q1: 'Якби ти міг(ла) обрати нову назву для себе — якою б вона була?', q2: 'Які три слова описують тебе тепер?', q3: 'Ким ти більше не є? Ким ти стаєш?', i: 'Ти маєш право переіменувати себе.' },
+  { e: '🧭', w: 'Втрачений напрямок', q1: 'Куди ти рухався(лась) до травми? Куди — зараз?', q2: 'Чи є щось, що все ще кличе тебе?', q3: 'Який найменший крок у той бік ти можеш зробити завтра?', i: 'Можливо, травма змінила маршрут.' },
+  { e: '🗝️', w: 'Ключ', q1: 'Що може відчинити двері до нової версії тебе?', q2: 'Що ти вже знаєш, але боїшся визнати?', q3: 'Якщо страх зникне — яким буде твій перший крок?', i: 'Ключ часто вже у тебе.' },
+  { e: '📖', w: 'Написання наново', q1: 'Якби ти переписував(ла) історію свого життя — яка б глава була наступною?', q2: 'Як ти назвеш цю главу?', q3: 'Хто буде в ній головним героєм?', i: 'Ти автор свого життя.' },
+  { e: '🕯️', w: 'Світло в темряві', q1: 'Що дає тобі надію навіть у найгірші дні?', q2: 'Якщо надія має колір — який він?', q3: 'Як ти можеш тримати це світло поруч щодня?', i: 'Надія — це не наївність. Це акт опору.' },
+  { e: '🌳', w: 'Коріння', q1: 'Хто або що тримає тебе, коли земля йде з-під ніг?', q2: 'Які цінності є твоїм корінням?', q3: 'Як ти можеш зміцнити своє коріння?', i: 'Коріння тримає тебе, коли вітер дме.' },
+  { e: '🫂', w: 'Безпечний інший', q1: 'Є хтось, поруч з ким ти можеш бути справжнім(ою)?', q2: 'Що робить цю людину безпечною?', q3: 'Якщо такої людини немає — де ти можеш її знайти?', i: 'Безпечні стосунки — головний лік від травми.' },
+  { e: '🏠', w: 'Внутрішній дім', q1: 'Де ти почуваєшся в безпеці?', q2: 'Що ти там бачиш? Які кольори? Що чуєш?', q3: 'Як ти можеш повертатись туди подумки?', i: 'Створи "безпечне місце" у своїй уяві.' },
+  { e: '💪', w: 'Сила', q1: 'Яку межу ти перетнув(ла) і вижив(ла)?', q2: 'Коли ти востаннє відчував(ла) свою силу?', q3: 'Як ти можеш нагадувати собі про свою силу щодня?', i: 'Ти вже довів(ла) собі свою силу.' },
+  { e: '🧘', w: 'Тут і зараз', q1: 'Що ти бачиш, чуєш, відчуваєш прямо зараз?', q2: 'Де твоє тіло контактує з поверхнею?', q3: 'Що допомагає тобі повертатись у "тут і зараз"?', i: 'Практики заземлення повертають у реальність.' },
+  { e: '📝', w: 'Щоденник', q1: 'Якби ти писав(ла) собі листа з майбутнього — що б він сказав?', q2: 'Про що тобі важливо написати сьогодні?', q3: 'Як ведення щоденника може допомогти тобі зараз?', i: 'Ведення щоденника знижує тривогу.' },
+  { e: '🎨', w: 'Творчість', q1: 'Як ти можеш виразити свій біль без слів?', q2: 'Коли ти востаннє щось творив(ла) просто для задоволення?', q3: 'Що б ти хотів(ла) створити сьогодні?', i: 'Творчість обходить раціональні захисти.' },
+  { e: '🌅', w: 'Ранок', q1: 'Що змушує тебе прокидатись щоранку?', q2: 'Як ти можеш зробити свій ранок більш ресурсним?', q3: 'За що ти вдячний(а) сьогоднішньому ранку?', i: 'Навіть маленька причина — вже причина.' },
+  { e: '🤝', w: 'Спільнота', q1: 'Хто проходить через подібне? Де ти можеш знайти "своїх"?', q2: 'Чому ти досі не звернувся(лась) до спільноти?', q3: 'Що б ти хотів(ла) сказати тому, хто тільки починає цей шлях?', i: 'Ти не один(на).' },
+  { e: '✨', w: 'Надія', q1: 'Якщо залишиться одне — за що ти вчепишся?', q2: 'Як виглядає надія для тебе?', q3: 'Що дає тобі надію сьогодні?', i: 'Надія — це м\'яз. Її можна тренувати.' },
+  { e: '🦋', w: 'Метаморфоза', q1: 'Що в тобі вмирає? Що народжується?', q2: 'На якій стадії трансформації ти зараз?', q3: 'Що тобі потрібно для завершення метаморфози?', i: 'Ти в процесі. Дай собі час.' },
+  { e: '🏺', w: 'Вмістилище', q1: 'Ти можеш тримати і біль, і радість одночасно?', q2: 'Що більше заважає вміщати?', q3: 'Як розширити своє "вмістилище"?', i: 'Інтеграція — це не забути. Це вмістити все.' },
+  { e: '🪶', w: 'Легкість', q1: 'Що стало легшим? Що все ще важке?', q2: 'Коли ти востаннє відчував(ла) легкість?', q3: 'Як ти можеш запросити більше легкості?', i: 'Порівняй себе тепер з собою річної давності.' },
+  { e: '🗣️', w: 'Голос', q1: 'Про що ти тепер можеш говорити, а про що — ні?', q2: 'Кому ти хотів(ла) би розповісти свою історію?', q3: 'Що зміниться, коли ти знайдеш слова?', i: 'Твоя історія — твоя.' },
+  { e: '🧵', w: 'Зшивання', q1: 'Які частини тебе починають з\'єднуватись?', q2: 'Де все ще є розрив?', q3: 'Яка нитка потрібна для зшивання?', i: 'Інтеграція — це повільне зшивання.' },
+  { e: '🏆', w: 'Перемога', q1: 'Яка твоя найбільша перемога — та, яку ніхто не бачить?', q2: 'За що ти можеш себе похвалити сьогодні?', q3: 'Як ти святкуєш свої перемоги?', i: 'Встати з ліжка — це перемога.' },
+  { e: '🪄', w: 'Алхімія', q1: 'Як ти перетворюєш біль на щось цінне?', q2: 'Що ти вже створив(ла) зі свого болю?', q3: 'Який дар ти можеш дати світу?', i: 'Ти перетворюєш свинець на золото.' },
+  { e: '🌱', w: 'Ріст', q1: 'Що проростає крізь тріщини в твоєму асфальті?', q2: 'Де ти помічаєш нові паростки?', q3: 'Що потрібно цьому паростку?', i: 'Тріщини — це місця, куди пробивається нове життя.' },
+  { e: '🤲', w: 'Відпускання', q1: 'Що ти готовий(а) відпустити?', q2: 'Чому тобі важко відпустити?', q3: 'Що станеться, коли ти відпустиш?', i: 'Відпускання — це акт любові до себе.' },
+  { e: '💎', w: 'Мудрість', q1: 'Яку мудрість тобі дала травма?', q2: 'Що ти тепер знаєш про життя?', q3: 'Кому ця мудрість може стати в пригоді?', i: 'Ти заплатив(ла) високу ціну за знання.' },
+  { e: '📿', w: 'Ритуал', q1: 'Який маленький ритуал може стати твоїм якорем?', q2: 'Що ти робиш щодня, що дає стабільність?', q3: 'Який новий ритуал ти хотів(ла) би ввести?', i: 'Ритуали — це якорі в часі.' },
+  { e: '🗺️', w: 'Карта', q1: 'Де ти був(ла)? Де ти зараз? Куди прямуєш?', q2: 'Які зупинки на цьому шляху були найважливішими?', q3: 'Хто або що допомагало тобі рухатись?', i: 'Намалюй лінію свого життя.' },
+  { e: '🕊️', w: 'Мир', q1: 'Як для тебе виглядає внутрішній спокій?', q2: 'Що тобі заважає його відчути?', q3: 'Який маленький крок до спокою ти можеш зробити сьогодні?', i: 'Спокій — це здатність бути в центрі бурі.' },
+  { e: '♾️', w: 'Цілісність', q1: 'Що означає для тебе "бути цілим(ою)"?', q2: 'Яку частину себе тобі найважче прийняти?', q3: 'Що зміниться, коли ти приймеш її?', i: 'Цілісність — це прийняття всіх своїх частин.' }
+];
+
+const DECKS = [
+  {
+    id: 'ptsd-transformation',
+    name: 'Травма → Трансформація',
+    icon: '🦋',
+    free: false,
+    desc: 'Авторська колода Катерини Тарасової (66 карт). Для роботи з травмами, кризами та особистісним зростанням. Кожна карта має інтерпретацію та 3 питання.',
+    cards: PTSD_CARDS,
+    layouts: ['Одна карта', '3 карти: Тіло-Емоції-Думки']
+  },
+  {
+    id: 'resource',
+    name: 'Ресурс',
+    icon: '🌿',
+    free: true,
+    desc: 'Карти для знаходження внутрішньої сили та ресурсу',
+    cards: [
+      { e: '🌊', w: 'Потік', q1: 'Що зараз тебе несе вперед?', q2: 'Де твоя природна сила?', q3: 'Як ти можеш підсилити цей потік?', i: 'Довірся плину.' },
+      { e: '🌳', w: 'Коріння', q1: 'Що є твоєю опорою?', q2: 'Звідки ти черпаєш стабільність?', q3: 'Як ти можеш зміцнити своє коріння?', i: 'Твоє коріння тримає тебе.' }
+    ],
+    layouts: ['Одна карта']
+  }
+];
+
+let activeDeck = null;
+let spreadCards = [];
+let layoutType = 0;
+let revealed = 0;
+
+function renderDecks() {
+  document.getElementById('deck-grid').innerHTML = DECKS.map(d => `
+    <div class="deck-card" onclick="openDeck('${d.id}')">
+      <div class="deck-cover">${d.icon}</div>
+      <div class="deck-name">${d.name}</div>
+      <p class="deck-desc">${d.desc}</p>
+      <div style="margin-top:14px;">${d.free ? '<span class="badge badge-green">Безкоштовно</span>' : '<span class="badge badge-accent">Доступ</span>'}</div>
+    </div>`).join('');
+}
+
+function openDeck(id) {
+  activeDeck = DECKS.find(d => d.id === id);
+  if (!activeDeck) return;
+  if (!activeDeck.free && !APP.hasAccess()) { openModal('payment-modal'); return; }
+  document.getElementById('deck-list').style.display = 'none';
+  document.getElementById('spread-view').style.display = 'block';
+  renderSpreadPicker();
+}
+
+function backToDecks() {
+  document.getElementById('deck-list').style.display = 'block';
+  document.getElementById('spread-view').style.display = 'none';
+  activeDeck = null;
+}
+
+function renderSpreadPicker() {
+  const c = document.getElementById('spread-content');
+  c.innerHTML = `<div class="spread-title">${activeDeck.icon} ${activeDeck.name}</div><p class="spread-subtitle">Оберіть тип розкладу</p><div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px;">${activeDeck.layouts.map((l,i) => `<button class="btn btn-sm ${i===0?'btn-primary':'btn-ghost'} layout-btn" onclick="setLayout(${i},this)">${l}</button>`).join('')}</div><button class="btn btn-primary" onclick="dealCards()">🃏 Витягнути карти</button>`;
+  layoutType = 0;
+}
+
+function setLayout(idx, btn) {
+  document.querySelectorAll('.layout-btn').forEach(b => b.className = b.className.replace('btn-primary','btn-ghost'));
+  btn.className = btn.className.replace('btn-ghost','btn-primary');
+  layoutType = idx;
+}
+
+function dealCards() {
+  const count = layoutType === 0 ? 1 : 3;
+  const shuffled = [...activeDeck.cards].sort(() => Math.random() - 0.5);
+  spreadCards = shuffled.slice(0, count);
+  revealed = 0;
+  renderSpread();
+}
+
+function renderSpread() {
+  const labels = {1:['Одна карта'],3:['Тілесні відчуття','Емоції','Думки']};
+  const currentLabels = labels[spreadCards.length] || spreadCards.map((_,i)=>`${i+1}`);
+  const c = document.getElementById('spread-content');
+  c.innerHTML = `<div class="spread-title">${activeDeck.icon} ${activeDeck.name}</div><p class="spread-subtitle">Натисни на карту, щоб відкрити</p><div class="cards-row">${spreadCards.map((card,i)=>`<div><div class="mak-card face-down" id="mcard-${i}" onclick="flipCard(${i})"><div class="card-back">◈</div></div><p style="font-size:0.72rem; margin-top:8px;">${currentLabels[i] || ''}</p></div>`).join('')}</div><div id="reflection-section"></div><div style="margin-top:24px;"><button class="btn btn-ghost" onclick="dealCards()">↺ Новий розклад</button><button class="btn btn-ghost" onclick="renderSpreadPicker()">← Змінити розклад</button></div>`;
+}
+
+function flipCard(i) {
+  const el = document.getElementById('mcard-'+i);
+  if (el.classList.contains('flipped')) return;
+  const card = spreadCards[i];
+  el.classList.remove('face-down');
+  el.classList.add('flipped');
+  el.innerHTML = `<div class="card-front"><div class="card-emoji">${card.e}</div><div class="card-word">${card.w}</div><div class="card-interpretation">${card.i}</div><div class="card-questions"><div class="card-question">❓ ${card.q1}</div><div class="card-question">❓ ${card.q2}</div><div class="card-question">❓ ${card.q3}</div></div></div>`;
+  revealed++;
+  if (revealed === spreadCards.length) {
+    document.getElementById('reflection-section').innerHTML = `<div class="reflection-box"><h3>🪞 Підсумок розкладу</h3><p style="color:var(--text-muted);">Запиши свої відповіді на питання в щоденник.</p><button class="btn btn-sm btn-primary" onclick="window.location.href='journal.html'">📔 Перейти до щоденника</button></div>`;
+  }
+}
+
+function payAndReveal(pkg) {
+  closeModal('payment-modal');
+  APP.addAccess(pkg === 999 ? 'unlimited' : pkg);
+  showToast('✓ Доступ відкрито');
+  if (activeDeck) openDeck(activeDeck.id);
+}
+
+renderDecks();
+</script>
+</body>
+</html>

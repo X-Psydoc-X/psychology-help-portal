@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PsyDoc — Психологічна допомога ветеранам та родинам</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.hero {
+  min-height: calc(100vh - 68px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 60px 40px;
+  position: relative; overflow: hidden;
+}
+.hero-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(168,130,255,0.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+.hero h1 {
+  font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 300; line-height: 1.06; margin-bottom: 28px;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero .lead { font-size: 1.1rem; color: var(--text-muted); max-width: 500px; line-height: 1.8; margin: 0 auto 48px; }
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+}
+@media(max-width:900px){ .tiles { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width:500px){ .tiles { grid-template-columns: 1fr; } }
+.tile {
+  background: var(--surface); padding: 36px 28px;
+  transition: background 0.3s;
+}
+.tile:hover { background: var(--surface2); }
+.tile-icon { font-size: 2rem; margin-bottom: 16px; }
+.tile h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 300; margin-bottom: 10px; }
+.tile p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 20px; }
+.tile a { font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+.tile a:hover { text-decoration: underline; }
+
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media(max-width:720px){ .pricing-grid { grid-template-columns: 1fr; } }
+.pkg {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 32px 24px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.pkg:hover { border-color: var(--border-accent); transform: translateY(-4px); }
+.pkg.featured {
+  border-color: var(--gold);
+  background: linear-gradient(145deg, var(--surface) 0%, rgba(212,168,83,0.05) 100%);
+  position: relative;
+}
+.pkg.featured::after {
+  content: '★ Найкраще';
+  position: absolute; top: 0; right: 0;
+  background: var(--gold); color: #080810;
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em;
+  padding: 5px 12px; border-bottom-left-radius: 4px;
+}
+.pkg-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 300; }
+.pkg-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; flex: 1; }
+.pkg-amount { font-family: var(--font-display); font-size: 2.6rem; font-weight: 300; }
+.pkg-cur { font-size: 0.85rem; color: var(--text-muted); }
+.pkg-note { font-size: 0.8rem; color: var(--accent2); padding: 8px 12px; background: rgba(109,222,192,0.06); border-left: 2px solid var(--accent2); border-radius: 0 2px 2px 0; line-height: 1.5; }
+.veteran-price { font-family: var(--font-display); font-size: 1rem; color: var(--gold); margin-top: 5px; }
+
+.stats { display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; }
+.stat-num { font-family: var(--font-display); font-size: 3rem; font-weight: 300; color: var(--accent); line-height: 1; }
+.stat-label { font-size: 0.8rem; color: var(--text-dim); letter-spacing: 0.08em; margin-top: 6px; }
+
+.section { padding: 72px 0; }
+.divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+.gap-16 { margin-bottom: 16px; }
+.gap-40 { margin-bottom: 40px; }
+.gap-52 { margin-bottom: 52px; }
+
+.team-grid {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+.team-card {
+  text-align: center;
+  max-width: 250px;
+}
+.team-avatar {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, var(--surface2), var(--surface3));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  margin: 0 auto 16px;
+  border: 1px solid var(--border-accent);
+}
+.team-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+.team-title {
+  font-size: 0.75rem;
+  color: var(--accent2);
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><span>◈</span> PsyDoc</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="diagnostics.html">Діагностика</a></li>
+    <li><a href="therapy.html">МАК-карти</a></li>
+    <li><a href="education.html">Освіта</a></li>
+    <li><a href="training.html">Тренування</a></li>
+    <li><a href="profile.html">👤 Профіль</a></li>
+    <li><a href="chat.html">🤖 AI-чат</a></li>
+    <li><a href="journal.html">📔 Щоденник</a></li>
+    <li><a href="book.html">📖 Книга</a></li>
+    <li><a href="blog.html">📝 Блог</a></li>
+    <li><a href="courses.html">🎓 Курси</a></li>
+    <li><a href="sessions.html">💬 Сесії</a></li>
+    <li><a href="resources.html">📚 Ресурси</a></li>
+    <li><a href="about.html">ℹ️ Про нас</a></li>
+    <li><a href="crisis.html" style="color:#ff5555;">🆘 Кризова</a></li>
+  </ul>
+  <div class="nav-right">
+    <span>Доступів:</span>
+    <span class="nav-badge" id="nav-balance">0</span>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <p class="hero-eyebrow fade-up">Психологічна платформа самодопомоги</p>
+    <h1 class="fade-up delay-1">Пізнай себе.<br><em>Віднови себе.</em></h1>
+    <p class="lead fade-up delay-2">Наукові тести, МАК-карти, тренування мозку та індивідуальні сесії з психологинями — ветеранами та фахівцями.</p>
+    <div class="hero-cta fade-up delay-3">
+      <a href="diagnostics.html" class="btn btn-primary">Почати діагностику</a>
+      <a href="sessions.html" class="btn btn-ghost">Записатись на сесію</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- МОДУЛІ ПЛАТФОРМИ -->
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow gap-16">Розділи платформи</div>
+      <h2 class="title gap-52">Що тут є</h2>
+      <div class="tiles">
+        <div class="tile">
+          <div class="tile-icon">🧪</div>
+          <h3>Діагностика</h3>
+          <p>Психологічні тести, самодіагностика, інтерпретація результатів</p>
+          <a href="diagnostics.html">Перейти →</a>
+        </div>
+        <div class="tile">
+          <div class="tile-icon">🃏</div>
+          <h3>МАК-карти</h3>
+          <p>Метафоричні асоціативні карти для роботи зі станом, стосунками та рішеннями</p>
+          <a href="therapy.html">Перейти →</a>
+        </div>
+        <div class="tile">
+          <div class="tile-icon">📚</div>
+          <h3>Освіта</h3>
+          <p>Статті, техніки самодопомоги, реакції виживання, психоедукація</p>
+          <a href="education.html">Перейти →</a>
+        </div>
+        <div class="tile">
+          <div class="tile-icon">🧠</div>
+          <h3>Тренування</h3>
+          <p>Когнітивні вправи, медитації, практика "Внутрішня фортеця"</p>
+          <a href="training.html">Перейти →</a>
+        </div>
+        <div class="tile">
+          <div class="tile-icon">💬</div>
+          <h3>Індивідуальні сесії</h3>
+          <p>Цикл 5 сесій або разова зустріч. Знижка 20% для ветеранів</p>
+          <a href="sessions.html">Записатись →</a>
+        </div>
+        <div class="tile">
+          <div class="tile-icon">🤖</div>
+          <h3>AI-чат</h3>
+          <p>Психологічний помічник, який можна навчити відповідати на ваші запити</p>
+          <a href="chat.html">Спілкуватись →</a>
+        </div>
+        <div class="tile">
+          <div class="tile-icon">📔</div>
+          <h3>Щоденник МАК</h3>
+          <p>Записуйте інсайти, відстежуйте прогрес, експортуйте дані</p>
+          <a href="journal.html">Вести щоденник →</a>
+        </div>
+        <div class="tile">
+          <div class="tile-icon">📖</div>
+          <h3>Книга</h3>
+          <p>"Інтегративна психотерапія" — практичний посібник для фахівців</p>
+          <a href="book.html">Читати →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- НАША КОМАНДА -->
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow gap-16">Наша команда</div>
+      <h2 class="title gap-16">Хто ми</h2>
+      <p class="lead gap-40">Психологині з власним досвідом подолання травми та професійною підготовкою</p>
+      
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">🦋</div>
+          <div class="team-name">Катерина Тарасова</div>
+          <div class="team-title">Кризовий психолог, ветеранка ЗСУ, травматерапевт</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">🌿</div>
+          <div class="team-name">Анастасія Кульчицька</div>
+          <div class="team-title">Психологиня, сімейна терапевтка</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ЦІНИ -->
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow gap-16">Доступ</div>
+      <h2 class="title gap-16">Обери пакет</h2>
+      <p class="lead gap-52">Кожен аналіз — повернення до себе. Для ветеранів — знижка 20%.</p>
+
+      <div class="pricing-grid">
+        <div class="pkg">
+          <div class="badge badge-accent" style="align-self:flex-start;">Разовий</div>
+          <div class="pkg-name">1 аналіз</div>
+          <p class="pkg-desc">Разовий доступ до повного результату будь-якого тесту</p>
+          <div><span class="pkg-amount">150</span> <span class="pkg-cur">грн</span></div>
+          <div class="veteran-price">⭐ 120 грн для ветеранів</div>
+          <button class="btn btn-ghost btn-full" onclick="openPayment(1)">Отримати доступ</button>
+        </div>
+        <div class="pkg">
+          <div class="badge badge-green" style="align-self:flex-start;">Популярне</div>
+          <div class="pkg-name">5 аналізів</div>
+          <p class="pkg-desc">Для регулярної роботи зі станом</p>
+          <div><span class="pkg-amount">750</span> <span class="pkg-cur">грн</span></div>
+          <div class="veteran-price">⭐ 600 грн для ветеранів</div>
+          <button class="btn btn-ghost btn-full" onclick="openPayment(5)">Обрати пакет</button>
+        </div>
+        <div class="pkg featured">
+          <div class="badge badge-gold" style="align-self:flex-start;">Безліміт</div>
+          <div class="pkg-name">30 днів</div>
+          <p class="pkg-desc">Повний доступ до всіх тестів і розкладів. Глибока робота без обмежень</p>
+          <div><span class="pkg-amount">3 000</span> <span class="pkg-cur">грн</span></div>
+          <div class="veteran-price">⭐ 2 400 грн для ветеранів</div>
+          <button class="btn btn-gold btn-full" onclick="openPayment(999)">Відкрити безліміт</button>
+        </div>
+      </div>
+
+      <p style="text-align:center; margin-top:28px; font-size:0.8rem; color:var(--text-dim);">
+        🔒 Після оплати доступ відкривається автоматично · Для ветеранів знижка 20% (підтвердження статусу)
+      </p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- СТАТИСТИКА -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Тестів і методик</div></div>
+        <div class="stat"><div class="stat-num">66</div><div class="stat-label">МАК-карт</div></div>
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Вправ для мозку</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Анонімно</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:36px 40px; border-top:1px solid var(--border); text-align:center; color:var(--text-dim); font-size:0.7rem;">
+    <p>© 2026 PsyDoc — Психологічна платформа Катерини Тарасової та Анастасії Кульчицької</p>
+    <p style="margin-top:8px;">
+      <a href="offer.html" style="color:var(--accent);">Договір публічної оферти</a> | 
+      <a href="privacy.html" style="color:var(--accent);">Політика конфіденційності</a> |
+      <a href="crisis.html" style="color:#ff5555;">Кризова допомога 24/7</a>
+    </p>
+  </footer>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="overlay" id="payment-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('payment-modal')">×</button>
+    <div class="eyebrow gap-16">Оплата</div>
+    <h3 class="subtitle" style="margin-bottom:8px;" id="pm-label">1 аналіз</h3>
+    <p style="font-family:var(--font-display); font-size:2rem; font-weight:300; color:var(--accent); margin-bottom:8px;" id="pm-price">150 грн</p>
+    <p id="pm-veteran" style="font-size:0.8rem; color:var(--gold); margin-bottom:28px;">⭐ Для ветеранів — 120 грн</p>
+    <p style="color:var(--text-muted); font-size:0.88rem; line-height:1.7; margin-bottom:28px;">
+      Після підтвердження доступ відкривається миттєво.<br>
+      ℹ️ Це демо-режим. Для реальної оплати підключіть WayForPay або LiqPay.
+    </p>
+    <div style="display:flex; gap:12px;">
+      <button class="btn btn-primary" style="flex:1;" id="pm-confirm">Підтвердити оплату</button>
+      <button class="btn btn-ghost" onclick="closeModal('payment-modal')">Скасувати</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

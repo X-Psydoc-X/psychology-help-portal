@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Блог та новини — PsyDoc</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media(max-width:800px){ .blog-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:500px){ .blog-grid { grid-template-columns: 1fr; } }
+.blog-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.blog-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+}
+.blog-image {
+  height: 160px;
+  background: linear-gradient(135deg, var(--surface2), var(--surface3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+.blog-content { padding: 20px; }
+.blog-category {
+  font-size: 0.7rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.blog-date { font-size: 0.7rem; color: var(--text-dim); margin-bottom: 8px; }
+.blog-title { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 12px; }
+.blog-excerpt { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+.news-ticker {
+  background: var(--surface2);
+  border-radius: var(--radius);
+  padding: 16px 24px;
+  margin-bottom: 48px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.news-label {
+  background: var(--accent);
+  color: #080810;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+.news-item {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.news-item a { color: var(--accent2); text-decoration: none; }
+.news-item a:hover { text-decoration: underline; }
+
+/* Сторінка статті */
+.article-page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.article-page h1 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  margin-bottom: 16px;
+}
+.article-meta {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.article-content {
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+.article-content h2 {
+  font-family: var(--font-display);
+  color: var(--accent);
+  margin: 32px 0 16px;
+}
+.article-content p { margin-bottom: 16px; }
+.article-content ul, .article-content ol { margin: 16px 0; padding-left: 24px; }
+.article-content li { margin-bottom: 8px; }
+.article-content blockquote {
+  margin: 24px 0;
+  padding: 16px 24px;
+  background: var(--surface2);
+  border-left: 3px solid var(--accent);
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><span>◈</span> PsyDoc</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="diagnostics.html">Діагностика</a></li>
+    <li><a href="therapy.html">МАК-карти</a></li>
+    <li><a href="education.html">Освіта</a></li>
+    <li><a href="training.html">Тренування</a></li>
+    <li><a href="profile.html">👤 Профіль</a></li>
+    <li><a href="chat.html">🤖 AI-чат</a></li>
+    <li><a href="journal.html">📔 Щоденник</a></li>
+    <li><a href="book.html">📖 Книга</a></li>
+    <li><a href="blog.html" class="active">📝 Блог</a></li>
+    <li><a href="courses.html">🎓 Курси</a></li>
+    <li><a href="sessions.html">💬 Сесії</a></li>
+    <li><a href="resources.html">📚 Ресурси</a></li>
+    <li><a href="about.html">ℹ️ Про нас</a></li>
+    <li><a href="crisis.html" style="color:#ff5555;">🆘 Кризова</a></li>
+  </ul>
+  <div class="nav-right"><span>Доступів:</span><span class="nav-badge" id="nav-balance">0</span></div>
+</nav>
+
+<div class="page-wrap">
+<section class="section">
+<div class="container">
+
+  <!-- НОВИНИ (біжуча стрічка) -->
+  <div class="news-ticker">
+    <span class="news-label">🔔 Новини</span>
+    <div class="news-item">✨ <a href="#" onclick="openArticle('news1'); return false;">Нова колода МАК-карт "Травма → Трансформація" вже доступна!</a></div>
+    <div class="news-item">📅 <a href="#" onclick="openArticle('news2'); return false;">22.04 — безкоштовний вебінар "Перша допомога при панічній атаці"</a></div>
+    <div class="news-item">📖 <a href="#" onclick="openArticle('news3'); return false;">Книга "Інтегративна психотерапія" тепер доступна онлайн</a></div>
+  </div>
+
+  <div id="blog-list">
+    <div class="eyebrow gap-16">Блог</div>
+    <h1 class="title gap-16">Статті та новини</h1>
+    <p class="lead gap-40">Корисні матеріали, анонси та свіжі публікації від психологинь Катерини Тарасової та Анастасії Кульчицької</p>
+
+    <div style="display:flex; gap:10px; margin-bottom:28px; flex-wrap:wrap;">
+      <button class="btn btn-sm btn-ghost filter-btn active" data-cat="all">Всі</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-cat="ПТСР">ПТСР</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-cat="Тривога">Тривога</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-cat="Військовим">Військовим</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-cat="Новини">Новини</button>
+      <button class="btn btn-sm btn-ghost filter-btn" data-cat="Практика">Практика</button>
+    </div>
+
+    <div class="blog-grid" id="blog-grid"></div>
+  </div>
+
+  <div id="article-view" style="display:none;">
+    <button class="btn btn-sm btn-ghost" onclick="backToList()">← До всіх статей</button>
+    <div id="article-content" class="article-page" style="margin-top: 32px;"></div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<script src="app.js"></script>
+<script>
+// ========== СТАТТІ ==========
+const BLOG_POSTS = [
+  {
+    id: "ptsd-signs",
+    category: "ПТСР",
+    date: "15.04.2026",
+    title: "Як розпізнати ПТСР у близького: перші ознаки",
+    excerpt: "Перші ознаки, які не можна ігнорувати. Поради для родин військових.",
+    image: "🧠",
+    isNew: true,
+    content: `
+      <h1>Як розпізнати ПТСР у близького</h1>
+      <div class="article-meta"><span>📅 15 квітня 2026</span><span>👤 Катерина Тарасова</span><span>🏷️ ПТСР</span></div>
+      <div class="article-content">
+        <p>Посттравматичний стресовий розлад (ПТСР) — це не слабкість і не "війна назавжди в голові". Це стан, який можна і потрібно лікувати. Але спочатку його треба розпізнати.</p>
+        <h2>Основні ознаки ПТСР</h2>
+        <ul><li><strong>Інтрузії:</strong> флешбеки, нічні кошмари, нав'язливі спогади</li><li><strong>Уникнення:</strong> людина уникає місць, людей, розмов, що нагадують травму</li><li><strong>Гіперпильність:</strong> постійне очікування небезпеки, реакція переляку</li><li><strong>Негативні зміни:</strong> відчуття відстороненості, неможливість відчувати радість</li></ul>
+        <h2>Що робити, якщо ви помітили ці ознаки?</h2>
+        <p>Не тисніть, не кажіть "все буде добре". Просто будьте поруч. Запропонуйте допомогу психолога. Не ображайтесь, якщо людина відмовляється. Дайте час.</p>
+        <blockquote>ПТСР лікується. Звернення до фахівця — це не слабкість, це крок до відновлення.</blockquote>
+      </div>
+    `
+  },
+  {
+    id: "mak-deck",
+    category: "Новини",
+    date: "10.04.2026",
+    title: "Нова колода МАК-карт «Травма → Трансформація»",
+    excerpt: "Презентація авторської колоди Катерини Тарасової для роботи з травмою. 66 карт з інтерпретаціями та техніками.",
+    image: "🃏",
+    isNew: true,
+    content: `
+      <h1>Нова колода МАК-карт «Травма → Трансформація»</h1>
+      <div class="article-meta"><span>📅 10 квітня 2026</span><span>👤 Катерина Тарасова</span><span>🏷️ Новини</span></div>
+      <div class="article-content">
+        <p>Представляємо авторську колоду метафоричних асоціативних карт «Травма → Трансформація». Це 66 карт, створених на основі багаторічного досвіду роботи з травмою, ПТСР та кризовими станами.</p>
+        <h2>Що всередині?</h2>
+        <ul><li>66 карт, кожна з унікальним символом, назвою, 3 питаннями та глибокою інтерпретацією</li><li>7 блоків: від визнання травми до інтеграції та трансформації</li><li>Техніки та вправи до кожної карти</li><li>Розклади для індивідуальної та групової роботи</li></ul>
+        <p>Колода доступна в розділі <a href="therapy.html" style="color:var(--accent);">МАК-карти</a>. Для ветеранів — знижка 20%.</p>
+      </div>
+    `
+  },
+  {
+    id: "anxiety-exercises",
+    category: "Практика",
+    date: "05.04.2026",
+    title: "Вправи для зняття тривоги: 5 простих технік",
+    excerpt: "Дихання, заземлення, тілесні практики — те, що можна зробити прямо зараз.",
+    image: "🧘",
+    isNew: false,
+    content: `
+      <h1>5 простих технік для зняття тривоги</h1>
+      <div class="article-meta"><span>📅 5 квітня 2026</span><span>👤 Анастасія Кульчицька</span><span>🏷️ Практика</span></div>
+      <div class="article-content">
+        <p>Тривога — це нормальна реакція на стрес. Але коли вона заважає жити, потрібні інструменти, щоб її заспокоїти. Ось 5 технік, які працюють.</p>
+        <h2>1. Дихання 4-7-8</h2>
+        <p>Вдих 4с — затримка 7с — видих 8с. Повторити 4-5 разів. Це активує парасимпатичну нервову систему.</p>
+        <h2>2. Заземлення 5-4-3-2-1</h2>
+        <p>5 речей, які бачите. 4 — яких торкаєтесь. 3 — які чуєте. 2 — які відчуваєте нюхом. 1 — смак у роті.</p>
+        <h2>3. Тілесне сканування</h2>
+        <p>Проведіть увагою від пальців ніг до маківки. Де напруга? Подихайте в цю зону.</p>
+        <h2>4. STOP-техніка</h2>
+        <p>S — Stop (зупинись), T — Take a breath (вдихни), O — Observe (поміть), P — Proceed (продовжуй).</p>
+        <h2>5. Безпечне місце</h2>
+        <p>Уявіть місце, де вам спокійно. Додайте деталі. Знайдіть це відчуття в тілі.</p>
+      </div>
+    `
+  },
+  {
+    id: "veteran-communication",
+    category: "Військовим",
+    date: "28.03.2026",
+    title: "Як говорити з ветераном: що важливо знати родині",
+    excerpt: "Прості правила комунікації, які допоможуть уникнути конфліктів.",
+    image: "💬",
+    isNew: false,
+    content: `
+      <h1>Як говорити з ветераном: поради для родини</h1>
+      <div class="article-meta"><span>📅 28 березня 2026</span><span>👤 Катерина Тарасова</span><span>🏷️ Військовим</span></div>
+      <div class="article-content">
+        <p>Війна змінює людину. Іноді рідні не впізнають того, хто повернувся. Ось що важливо знати.</p>
+        <h2>Чого не варто говорити:</h2>
+        <ul><li>❌ «Я розумію, що ти пережив» — не розумієте, якщо не були там</li><li>❌ «Все буде добре» — ви не знаєте</li><li>❌ «Інші ж справляються» — порівняння знецінює</li><li>❌ «Тобі потрібно відпустити» — він не може просто «відпустити»</li></ul>
+        <h2>Що дійсно допомагає:</h2>
+        <ul><li>✅ Просто будьте поруч. Мовчки. Без порад.</li><li>✅ Скажіть: «Я поруч. Якщо захочеш говорити — я слухаю».</li><li>✅ Поважайте його потребу в тиші та просторі.</li><li>✅ Не приймайте агресію на свій рахунок. Це не проти вас.</li></ul>
+        <blockquote>Найкраще, що ви можете дати ветерану — це безпечний простір і час.</blockquote>
+      </div>
+    `
+  },
+  {
+    id: "webinar-announce",
+    category: "Новини",
+    date: "20.03.2026",
+    title: "Анонс: курс «Від фронту до дому» стартує 15 травня",
+    excerpt: "8-тижнева програма для ветеранів, військових та їхніх родин. Реєстрація відкрита.",
+    image: "🏡",
+    isNew: false,
+    content: `
+      <h1>Курс «Від фронту до дому» — старт 15 травня</h1>
+      <div class="article-meta"><span>📅 20 березня 2026</span><span>👤 Катерина Тарасова та Анастасія Кульчицька</span><span>🏷️ Новини</span></div>
+      <div class="article-content">
+        <p>Запрошуємо ветеранів, військових та їхні родини на унікальну 8-тижневу програму «Від фронту до дому: будуємо комунікації без мінних полів».</p>
+        <h2>Що вас чекає:</h2>
+        <ul><li>1 цикл 5 сесій — від психології військового до планування майбутнього</li><li>Онлайн-група до 12 осіб (безпечний простір)</li><li>Ведучі: Катерина Тарасова та Анастасія Кульчицька</li><li>Для ветеранів — безкоштовно</li></ul>
+        <p>Реєстрація в розділі <a href="courses.html" style="color:var(--accent);">Курси</a>. Кількість місць обмежена.</p>
+      </div>
+    `
+  },
+  {
+    id: "window-tolerance",
+    category: "ПТСР",
+    date: "15.03.2026",
+    title: "Що таке вікно толерантності? Пояснюємо простою мовою",
+    excerpt: "Концепт Дена Сігеля, який пояснює, чому ми «вилітаємо» в паніку або «зависаємо» в дисоціації.",
+    image: "🪟",
+    isNew: false,
+    content: `
+      <h1>Вікно толерантності: що це і як це працює</h1>
+      <div class="article-meta"><span>📅 15 березня 2026</span><span>👤 Катерина Тарасова</span><span>🏷️ ПТСР</span></div>
+      <div class="article-content">
+        <p>Вікно толерантності — це зона оптимального збудження, де ми можемо справлятися з життям, мислити, відчувати, спілкуватися.</p>
+        <p>Коли ми вище вікна — гіперзбудження: паніка, агресія, флешбеки. Коли нижче — гіпозбудження: дисоціація, оніміння, депресія, "відключення".</p>
+        <h2>Як розширити вікно толерантності?</h2>
+        <ul><li>Дихальні техніки</li><li>Тілесні практики (сканування тіла, заземлення)</li><li>Регулярний сон та відпочинок</li><li>Підтримуючі стосунки</li><li>Терапія з травма-фахівцем</li></ul>
+      </div>
+    `
+  }
+];
+
+let currentFilter = 'all';
+
+function renderBlog(filter = 'all') {
+  const grid = document.getElementById('blog-grid');
+  if (!grid) return;
+  const filtered = filter === 'all' ? BLOG_POSTS : BLOG_POSTS.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(post => `
+    <div class="blog-card" onclick="openArticle('${post.id}')">
+      <div class="blog-image">${post.image}</div>
+      <div class="blog-content">
+        <div class="blog-category">${post.category} ${post.isNew ? '· 🔥 Нова' : ''}</div>
+        <div class="blog-date">${post.date}</div>
+        <div class="blog-title">${post.title}</div>
+        <p class="blog-excerpt">${post.excerpt}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openArticle(id) {
+  const article = BLOG_POSTS.find(p => p.id === id);
+  if (!article) return;
+  document.getElementById('blog-list').style.display = 'none';
+  document.getElementById('article-view').style.display = 'block';
+  document.getElementById('article-content').innerHTML = article.content;
+  window.scrollTo(0, 0);
+}
+
+function backToList() {
+  document.getElementById('blog-list').style.display = 'block';
+  document.getElementById('article-view').style.display = 'none';
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    currentFilter = this.dataset.cat;
+    renderBlog(currentFilter);
+  });
+});
+
+renderBlog();
+</script>
+</body>
+</html>

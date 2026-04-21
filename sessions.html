@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Індивідуальні сесії — PsyDoc</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.hero-sessions {
+  text-align: center;
+  padding: 40px 0 32px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-bottom: 60px;
+}
+@media(max-width:700px){ .packages-grid { grid-template-columns: 1fr; } }
+.package-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.package-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+}
+.package-card.featured {
+  border: 2px solid var(--gold);
+  position: relative;
+}
+.package-card.featured::before {
+  content: "★ РЕКОМЕНДОВАНО";
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--gold);
+  color: #080810;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+.package-header {
+  padding: 28px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--surface2), var(--surface));
+}
+.package-icon { font-size: 3rem; margin-bottom: 16px; }
+.package-title { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 8px; }
+.package-price { font-family: var(--font-display); font-size: 2rem; color: var(--accent); margin: 16px 0 8px; }
+.package-price small { font-size: 0.8rem; color: var(--text-dim); }
+.veteran-price { font-family: var(--font-display); font-size: 1.2rem; color: var(--gold); margin: 8px 0; }
+.package-content { padding: 28px; }
+.topic-list { list-style: none; padding: 0; margin: 20px 0; }
+.topic-list li { padding: 8px 0; border-bottom: 1px solid var(--border); display: flex; gap: 10px; align-items: center; }
+.topic-list li::before { content: "✓"; color: var(--accent2); }
+.themes-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+.theme-tag {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.theme-tag:hover { border-color: var(--accent); background: rgba(168,130,255,0.1); }
+.theme-tag.selected { background: var(--accent); border-color: var(--accent); color: #080810; }
+.single-session {
+  background: var(--surface2);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 32px;
+}
+.request-form {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-top: 48px;
+  border: 1px solid var(--border);
+}
+.form-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+.form-row > div { flex: 1; min-width: 200px; }
+.veteran-check {
+  background: rgba(212,168,83,0.1);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><span>◈</span> PsyDoc</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="diagnostics.html">Діагностика</a></li>
+    <li><a href="therapy.html">МАК-карти</a></li>
+    <li><a href="education.html">Освіта</a></li>
+    <li><a href="training.html">Тренування</a></li>
+    <li><a href="profile.html">👤 Профіль</a></li>
+    <li><a href="chat.html">🤖 AI-чат</a></li>
+    <li><a href="journal.html">📔 Щоденник</a></li>
+    <li><a href="book.html">📖 Книга</a></li>
+    <li><a href="blog.html">📝 Блог</a></li>
+    <li><a href="courses.html">🎓 Курси</a></li>
+    <li><a href="sessions.html" class="active">💬 Сесії</a></li>
+    <li><a href="resources.html">📚 Ресурси</a></li>
+    <li><a href="about.html">ℹ️ Про нас</a></li>
+    <li><a href="crisis.html" style="color:#ff5555;">🆘 Кризова</a></li>
+  </ul>
+  <div class="nav-right"><span>Доступів:</span><span class="nav-badge" id="nav-balance">0</span></div>
+</nav>
+
+<div class="page-wrap">
+<section class="section">
+<div class="container">
+
+  <div class="hero-sessions">
+    <h1 class="title">💬 Індивідуальні сесії<br><span style="color:var(--accent);">для ветеранів та їхніх родин</span></h1>
+    <p class="lead" style="margin-top: 16px;">Оберіть формат — цикл із 5 сесій або разова зустріч. Тематику обираєте ви.</p>
+    <p style="color: var(--gold); margin-top: 8px;">⭐ Для ветеранів — знижка 20%</p>
+  </div>
+
+  <div class="packages-grid">
+    <div class="package-card featured">
+      <div class="package-header">
+        <div class="package-icon">🔄</div>
+        <div class="package-title">Цикл із 5 сесій</div>
+        <div class="package-price">6 500 ₴ <small>/ 5 зустрічей</small></div>
+        <div class="veteran-price">⭐ 5 200 ₴ <small>для ветеранів (знижка 20%)</small></div>
+        <p style="color: var(--text-muted);">Економія 1000 ₴ порівняно з разовими сесіями</p>
+      </div>
+      <div class="package-content">
+        <p><strong>Що входить:</strong></p>
+        <ul class="topic-list">
+          <li>5 індивідуальних зустрічей (по 60 хвилин)</li>
+          <li>Онлайн (Zoom/Signal) або офлайн (Київ / Рівне)</li>
+          <li>Персональний план роботи</li>
+          <li>Матеріали та вправи між сесіями</li>
+          <li>Гнучкий графік — ви обираєте дати</li>
+        </ul>
+        <button class="btn btn-primary btn-full" onclick="openRequestForm('cycle5')">📝 Замовити цикл →</button>
+      </div>
+    </div>
+
+    <div class="package-card">
+      <div class="package-header">
+        <div class="package-icon">🎯</div>
+        <div class="package-title">Разова сесія</div>
+        <div class="package-price">1 500 ₴ <small>/ зустріч</small></div>
+        <div class="veteran-price">⭐ 1 200 ₴ <small>для ветеранів (знижка 20%)</small></div>
+        <p style="color: var(--text-muted);">Одна зустріч на конкретний запит</p>
+      </div>
+      <div class="package-content">
+        <p><strong>Оберіть тематику (або запропонуйте свою):</strong></p>
+        <div class="themes-grid" id="themes-grid"></div>
+        <button class="btn btn-ghost btn-full" style="margin-top: 16px;" onclick="openRequestForm('single')">📝 Обрати тему →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="single-session">
+    <h3 style="font-family: var(--font-display); margin-bottom: 16px;">📌 Тематики разових сесій</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px;">
+      <div>✓ Адаптація після повернення</div><div>✓ Комунікація з партнером/дружиною</div>
+      <div>✓ Стосунки з дітьми</div><div>✓ ПТСР — стабілізація стану</div>
+      <div>✓ Панічні атаки — техніки допомоги</div><div>✓ Тривога та безсоння</div>
+      <div>✓ Вина того, хто вижив</div><div>✓ Агресія та дратівливість</div>
+      <div>✓ Емоційне вигорання</div><div>✓ Побудова нової ідентичності</div>
+      <div>✓ Сексуальність та близькість після травми</div><div>✓ Робота з горем та втратою</div>
+      <div>✓ Конфлікти в сім'ї ветерана</div><div>✓ Підготовка до ротації / повернення</div>
+      <div>✓ Кризова допомога (гострий стан)</div><div>✓ Інша тема (вкажете у формі)</div>
+    </div>
+  </div>
+
+  <div class="request-form" id="request-form" style="display: none;">
+    <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 24px;" id="form-title">Замовлення</h3>
+    <div class="veteran-check">
+      <input type="checkbox" id="is-veteran" onchange="updateVeteranPrice()">
+      <label for="is-veteran">⭐ Я є ветераном/ветеранкою (посвідчення УБД) — знижка 20%</label>
+    </div>
+    <form id="session-form">
+      <div class="form-row">
+        <div><label>📛 Ваше ім'я</label><input type="text" id="user-name" placeholder="Як до вас звертатись" required></div>
+        <div><label>📧 Email</label><input type="email" id="user-email" placeholder="для надсилання підтвердження" required></div>
+      </div>
+      <div class="form-row">
+        <div><label>📞 Телефон (Telegram/Viber)</label><input type="tel" id="user-phone" placeholder="+380 XX XXX XXXX"></div>
+        <div><label>🎥 Формат</label><select id="session-format"><option value="online">Онлайн (Zoom / Signal)</option><option value="offline">Офлайн (Київ / Рівне)</option></select></div>
+      </div>
+      <div class="form-row">
+        <div><label>📅 Бажані дні та час</label><input type="text" id="user-time" placeholder="наприклад: вівторок/четвер після 18:00"></div>
+        <div><label>🏷️ Тематика сесії</label><select id="session-topic" onchange="toggleOtherTopic()"><option value="">Оберіть тему...</option><option value="Адаптація після повернення">Адаптація після повернення</option><option value="other">Інша тема (вкажу нижче)</option></select></div>
+      </div>
+      <div id="other-topic-field" style="display: none; margin-bottom: 20px;"><label>✏️ Вкажіть вашу тему</label><input type="text" id="other-topic" placeholder="Опишіть, що вас турбує" style="width:100%;"></div>
+      <div class="form-row"><div><label>📝 Додатковий коментар</label><textarea id="user-comment" rows="3" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); padding:12px; color:var(--text);"></textarea></div></div>
+      <div id="price-display" style="background: var(--surface2); padding: 12px; border-radius: var(--radius); margin-bottom: 20px; text-align: center;"><span id="price-text">Вартість: 1 500 ₴</span></div>
+      <button type="button" class="btn btn-primary btn-full" onclick="submitRequest()">📩 Надіслати запит</button>
+      <p style="font-size:0.7rem; color:var(--text-dim); margin-top:16px;">Після надсилання ми зв'яжемося з вами для підтвердження та оплати</p>
+    </form>
+  </div>
+
+</div>
+</section>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="overlay" id="payment-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('payment-modal')">×</button>
+    <div class="eyebrow gap-16">Оплата</div>
+    <h3 style="font-family: var(--font-display);" id="pm-title">Замовлення сесій</h3>
+    <p style="color: var(--text-muted); margin: 16px 0;" id="pm-desc">Після оплати ми зв'яжемося з вами для підтвердження</p>
+    <div class="paywall-btns">
+      <button class="pay-row featured" onclick="payAndContinue(1500, 1200)"><span>Оплатити разову сесію</span><span class="pay-price">1 500 / 1 200 грн</span></button>
+      <button class="pay-row" onclick="payAndContinue(6500, 5200)"><span>Оплатити цикл 5 сесій</span><span class="pay-price">6 500 / 5 200 грн</span></button>
+    </div>
+    <p style="text-align:center; margin-top:16px; font-size:0.7rem;">⭐ Для ветеранів — знижка 20%</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+let selectedPackage = null, selectedTheme = null, isVeteran = false, currentPrice = 1500;
+const THEMES = ["Адаптація після повернення", "Комунікація з партнером", "Стосунки з дітьми", "ПТСР — стабілізація", "Панічні атаки", "Тривога та безсоння", "Вина того, хто вижив", "Агресія та дратівливість"];
+
+function renderThemes() {
+  const container = document.getElementById('themes-grid');
+  if(container) container.innerHTML = THEMES.map(t => `<div class="theme-tag" onclick="selectTheme(this, '${t}')">${t}</div>`).join('');
+}
+function selectTheme(el, theme) { document.querySelectorAll('.theme-tag').forEach(t => t.classList.remove('selected')); el.classList.add('selected'); selectedTheme = theme; }
+function updateVeteranPrice() { isVeteran = document.getElementById('is-veteran').checked; currentPrice = selectedPackage === 'cycle5' ? (isVeteran ? 5200 : 6500) : (isVeteran ? 1200 : 1500); document.getElementById('price-text').innerHTML = `Вартість: ${currentPrice} ₴ ${isVeteran ? '(знижка 20%)' : ''}`; }
+function openRequestForm(type) { selectedPackage = type; document.getElementById('request-form').style.display = 'block'; updateVeteranPrice(); document.getElementById('form-title').innerHTML = type === 'cycle5' ? '📝 Замовлення циклу з 5 сесій' : '📝 Замовлення разової сесії'; if(type==='single' && selectedTheme) document.getElementById('session-topic').value = selectedTheme; window.scrollTo({ top: document.getElementById('request-form').offsetTop - 100, behavior: 'smooth' }); }
+function toggleOtherTopic() { document.getElementById('other-topic-field').style.display = document.getElementById('session-topic').value === 'other' ? 'block' : 'none'; }
+function submitRequest() {
+  const name = document.getElementById('user-name').value, email = document.getElementById('user-email').value;
+  if(!name || !email) { showToast('Заповніть ім\'я та email'); return; }
+  let topic = document.getElementById('session-topic').value;
+  if(topic === 'other') topic = document.getElementById('other-topic').value;
+  const requestData = { type: selectedPackage, name, email, phone: document.getElementById('user-phone').value, format: document.getElementById('session-format').value, timePref: document.getElementById('user-time').value, topic, comment: document.getElementById('user-comment').value, isVeteran, price: currentPrice, date: new Date().toISOString() };
+  let requests = JSON.parse(localStorage.getItem('sessionRequests') || '[]'); requests.push(requestData); localStorage.setItem('sessionRequests', JSON.stringify(requests));
+  showToast('✓ Заявку надіслано! Ми зв\'яжемося з вами.');
+  document.getElementById('request-form').style.display = 'none';
+  document.getElementById('user-name').value = ''; document.getElementById('user-email').value = ''; document.getElementById('user-phone').value = ''; document.getElementById('user-time').value = ''; document.getElementById('session-topic').value = ''; document.getElementById('user-comment').value = ''; document.getElementById('is-veteran').checked = false;
+}
+function payAndContinue(regular, veteran) { closeModal('payment-modal'); const isVet = confirm('Ви ветеран? Натисніть "Так" для знижки 20%'); const amount = isVet ? veteran : regular; APP.addAccess(amount <= 1500 ? 1 : 5); showToast(`✓ Оплачено! Сума: ${amount} ₴`); setTimeout(() => openRequestForm(amount <= 1500 ? 'single' : 'cycle5'), 500); }
+renderThemes();
+</script>
+</body>
+</html>

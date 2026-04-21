@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-помічник — PsyDoc</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 160px);
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.message {
+  display: flex;
+  gap: 12px;
+  max-width: 85%;
+}
+.message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+.message.bot {
+  align-self: flex-start;
+}
+.message-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+  flex-shrink: 0;
+}
+.message.user .message-avatar {
+  background: var(--accent);
+  color: #080810;
+}
+.message-content {
+  background: var(--surface2);
+  padding: 12px 18px;
+  border-radius: 18px;
+  line-height: 1.5;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.message.user .message-content {
+  background: var(--accent);
+  color: #080810;
+}
+.chat-input-area {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.chat-input-area input {
+  flex: 1;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 14px 20px;
+  color: var(--text);
+}
+.chat-input-area input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.chat-input-area button {
+  padding: 14px 28px;
+}
+
+/* Training panel */
+.training-panel {
+  background: var(--surface2);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-accent);
+}
+.training-panel h4 {
+  font-family: var(--font-display);
+  margin-bottom: 12px;
+}
+.knowledge-item {
+  background: var(--surface);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.knowledge-q {
+  font-size: 0.85rem;
+  color: var(--accent2);
+  flex: 1;
+}
+.knowledge-a {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  width: 100%;
+}
+.premium-badge {
+  background: var(--gold);
+  color: #080810;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.6rem;
+  font-weight: bold;
+  margin-left: 8px;
+}
+.free-badge {
+  background: var(--accent2);
+  color: #080810;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.6rem;
+  font-weight: bold;
+  margin-left: 8px;
+}
+.tech-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tech-card:hover {
+  border-color: var(--border-accent);
+  transform: translateX(4px);
+}
+.tech-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--accent);
+}
+.tech-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.premium-locked {
+  opacity: 0.6;
+  position: relative;
+}
+.premium-lock {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--gold);
+  padding: 2px 6px;
+  border-radius: 12px;
+  font-size: 0.6rem;
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><span>◈</span> PsyDoc</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Головна</a></li>
+    <li><a href="diagnostics.html">Діагностика</a></li>
+    <li><a href="therapy.html">МАК-карти</a></li>
+    <li><a href="education.html">Освіта</a></li>
+    <li><a href="training.html">Тренування</a></li>
+    <li><a href="profile.html">👤 Профіль</a></li>
+    <li><a href="chat.html" class="active">🤖 AI-чат</a></li>
+    <li><a href="journal.html">📔 Щоденник</a></li>
+    <li><a href="book.html">📖 Книга</a></li>
+    <li><a href="blog.html">📝 Блог</a></li>
+    <li><a href="courses.html">🎓 Курси</a></li>
+    <li><a href="sessions.html">💬 Сесії</a></li>
+    <li><a href="resources.html">📚 Ресурси</a></li>
+    <li><a href="about.html">ℹ️ Про нас</a></li>
+    <li><a href="crisis.html" style="color:#ff5555;">🆘 Кризова</a></li>
+  </ul>
+  <div class="nav-right"><span>Доступів:</span><span class="nav-badge" id="nav-balance">0</span></div>
+</nav>
+
+<div class="page-wrap">
+<section class="section">
+<div class="container">
+
+  <!-- ПАНЕЛЬ НАВЧАННЯ AI -->
+  <div class="training-panel" id="training-panel">
+    <h4>🧠 Навчання AI (твої знання)</h4>
+    <p style="font-size:0.8rem; color:var(--text-dim); margin-bottom:12px;">
+      Додавай питання та відповіді, щоб AI відповідав як ти. 
+      <span class="premium-badge">Premium</span> — доступно тільки при підписці
+    </p>
+    <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+      <input type="text" id="new-question" placeholder="Питання (наприклад: Як працювати з ПТСР?)" style="flex:2; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); padding:10px;">
+      <input type="text" id="new-answer" placeholder="Відповідь (техніка, протокол)" style="flex:3; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); padding:10px;">
+      <button class="btn btn-sm btn-primary" onclick="addKnowledge()" id="add-knowledge-btn">➕ Додати (Premium)</button>
+    </div>
+    <div id="knowledge-list"></div>
+  </div>
+
+  <!-- ШВИДКІ ТЕХНІКИ (безкоштовно) -->
+  <div style="margin-bottom:20px; display:flex; gap:10px; flex-wrap:wrap;">
+    <span class="badge badge-green">Безкоштовно</span>
+    <button class="btn btn-sm btn-ghost" onclick="quickTechnique('grounding')">🌍 Заземлення 5-4-3-2-1</button>
+    <button class="btn btn-sm btn-ghost" onclick="quickTechnique('breath')">🌬️ Дихання 4-7-8</button>
+    <button class="btn btn-sm btn-ghost" onclick="quickTechnique('safeplace')">🏠 Безпечне місце</button>
+    <button class="btn btn-sm btn-ghost" onclick="quickTechnique('stop')">🛑 STOP-техніка</button>
+  </div>
+
+  <!-- ЧАТ -->
+  <div class="chat-container">
+    <div class="chat-messages" id="chat-messages">
+      <div class="message bot">
+        <div class="message-avatar">🧠</div>
+        <div class="message-content">
+          <strong>Привіт! Я AI-помічник PsyDoc.</strong><br><br>
+          🔓 <strong>Безкоштовно:</strong> Перша психологічна допомога, кризові техніки, заземлення, дихання, базове консультування.<br>
+          🔒 <strong>Premium (платно):</strong> Розширені техніки КПТ, EMDR-протоколи, робота з ПТСР, глибока травматерапія, супервізія, навчання AI.<br><br>
+          Задай мені будь-яке питання про психологію, емоції, стрес, тривогу або травму.
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Запитай мене..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button class="btn btn-primary" onclick="sendMessage()">Надіслати</button>
+    </div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<!-- МОДАЛЬНЕ ВІКНО ДЛЯ PREMIUM -->
+<div class="overlay" id="premium-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('premium-modal')">×</button>
+    <div class="eyebrow gap-16">Premium доступ</div>
+    <div class="paywall-hook">"Розширені техніки та глибока робота з травмою"</div>
+    <p style="color:var(--text-muted); margin:16px 0;">Доступ до розширених технік КПТ, EMDR-протоколів, глибокої травматерапії та навчання AI.</p>
+    <div class="paywall-btns">
+      <button class="pay-row featured" onclick="activatePremium(1)"><span>Premium на 30 днів</span><span class="pay-price">500 грн</span></button>
+      <button class="pay-row" onclick="activatePremium(3)"><span>Premium на 90 днів</span><span class="pay-price">1200 грн</span></button>
+      <button class="pay-row gold" onclick="activatePremium(12)"><span>Premium на рік</span><span class="pay-price">3500 грн</span></button>
+    </div>
+    <p style="text-align:center; margin-top:16px; font-size:0.7rem;">⭐ Для ветеранів — знижка 20%</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+// ========== БАЗА ЗНАНЬ ==========
+let knowledgeBase = JSON.parse(localStorage.getItem('chatKnowledge') || '[]');
+let isPremium = localStorage.getItem('chatPremium') === 'true';
+let premiumExpiry = localStorage.getItem('chatPremiumExpiry');
+
+// Перевірка Premium статусу
+function checkPremium() {
+  if (premiumExpiry && new Date() > new Date(premiumExpiry)) {
+    isPremium = false;
+    localStorage.setItem('chatPremium', 'false');
+    localStorage.removeItem('chatPremiumExpiry');
+  }
+  return isPremium;
+}
+
+// Активація Premium
+function activatePremium(months) {
+  closeModal('premium-modal');
+  const amount = months === 1 ? 500 : months === 3 ? 1200 : 3500;
+  if (!APP.hasAccess() && amount > 0) {
+    APP.addAccess(amount === 500 ? 3 : amount === 1200 ? 8 : 20);
+  }
+  isPremium = true;
+  const expiry = new Date();
+  expiry.setMonth(expiry.getMonth() + months);
+  localStorage.setItem('chatPremium', 'true');
+  localStorage.setItem('chatPremiumExpiry', expiry.toISOString());
+  showToast(`✓ Premium активовано на ${months} міс.`);
+  renderKnowledgeList();
+  location.reload();
+}
+
+// ========== БЕЗКОШТОВНА БАЗА (перша допомога) ==========
+const freeKnowledge = [
+  { q: 'панічна атака', a: '🔓 Панічна атака: 1) Нагадай собі: це просто паніка, я не помру. 2) Дихання 4-7-8. 3) Заземлення: назви 5 предметів навколо. 4) Відчуй ногами підлогу. 5) Якщо не минає — звернись до кризової лінії 0 800 100 102.' },
+  { q: 'тривога', a: '🔓 Тривога: техніка "СТОП" — Stop (зупинись), Take a breath (подихай), Observe (поміть), Proceed (продовжуй). Або дихання животом 5 хвилин.' },
+  { q: 'заземлення', a: '🔓 Техніка заземлення 5-4-3-2-1: 5 речей, які бачиш, 4 — яких торкаєшся, 3 — чуєш, 2 — нюхаєш, 1 — смакуєш.' },
+  { q: 'дихання', a: '🔓 Дихання 4-7-8: вдих 4с, затримка 7с, видих 8с. Повтори 4-5 разів. Знижує тривогу.' },
+  { q: 'безпечне місце', a: '🔓 Техніка "Безпечне місце": уяви місце, де тобі спокійно. Додай деталі: кольори, звуки, запахи. Знайди це відчуття в тілі. Це твій якір.' },
+  { q: 'стоп техніка', a: '🔓 STOP-техніка: S — Stop (зупинись), T — Take a breath (вдихни), O — Observe (поміть думки/тіло), P — Proceed (продовжуй усвідомлено).' }
+];
+
+// ========== PREMIUM БАЗА (розширені техніки) ==========
+const premiumKnowledge = [
+  { q: 'ПТСР протокол', a: '🔒 Протокол роботи з ПТСР (фазова модель): Фаза 1 — стабілізація та безпека. Фаза 2 — опрацювання травми (EMDR, CPT). Фаза 3 — інтеграція. Не переходьте до Фази 2 без достатньої стабілізації!' },
+  { q: 'EMDR', a: '🔒 EMDR (десенсибілізація рухами очей): 1) Визнач цільовий образ. 2) Оціни дистрес (0-10). 3) Білатеральна стимуляція (рухи очей або постукування) 20-30 разів. 4) Пауза, запитай "Що виникло?" 5) Повторюй до зниження дистресу. Потрібна сертифікація для повного протоколу.' },
+  { q: 'КПТ тривога', a: '🔒 КПТ при тривозі: 1) Відстеж автоматичні думки. 2) Визнач когнітивні спотворення (катастрофізація, чорно-біле). 3) Поведінковий експеримент: перевір, чи справдиться найгірший сценарій. 4) Когнітивна реструктуризація.' },
+  { q: 'травма терапія', a: '🔒 Трифазна модель травми (Herman): 1) Безпека та стабілізація (вікно толерантності, ресурси). 2) Опрацювання травматичних спогадів. 3) Інтеграція та відновлення зв\'язків.' },
+  { q: 'вікно толерантності', a: '🔒 Вікно толерантності (Ден Сігель) — зона оптимального збудження, де можна опрацьовувати досвід. Вище — гіперзбудження (паніка). Нижче — гіпозбудження (дисоціація). Завдання терапії — розширити вікно.' },
+  { q: 'флешбек', a: '🔒 При флешбеку: 1) Не торкайся без дозволу. 2) Говори спокійно: "Ти в безпеці, це минуле". 3) Орієнтація: "Де ти? Яке місто?" 4) Заземлення 5-4-3-2-1. 5) Дихання разом.' },
+  { q: 'дисоціація', a: '🔒 При дисоціації: 1) Назви ім\'я клієнта. 2) Попроси відчути ноги на підлозі. 3) Сенсорний якір (торкнутись чогось). 4) Дихання. 5) Орієнтація в просторі.' },
+  { q: 'суїцидальний кризис', a: '🔒 Алгоритм суїцидального кризису: 1) Пряме запитання про думки/план. 2) Забезпеч безпеку (прибери засоби). 3) Не залишай сам на сам. 4) Знайди причину залишитись живим. 5) Склади план безпеки на 24 год. 6) Передай до медичної служби.' },
+  { q: 'кризова інтервенція', a: '🔒 Модель ABCD: A — Assess (оціни ризик), B — Build (побудуй контакт), C — Cope (стабілізуй), D — Develop (розвини план).' }
+];
+
+// Ініціалізація бази знань
+function initKnowledgeBase() {
+  const saved = JSON.parse(localStorage.getItem('customKnowledge') || '[]');
+  knowledgeBase = [...freeKnowledge, ...(checkPremium() ? premiumKnowledge : []), ...saved];
+  renderKnowledgeList();
+}
+
+function renderKnowledgeList() {
+  const container = document.getElementById('knowledge-list');
+  if (!container) return;
+  const displayKnowledge = checkPremium() ? knowledgeBase : freeKnowledge;
+  container.innerHTML = displayKnowledge.map((item, idx) => `
+    <div class="knowledge-item">
+      <div style="flex:1;">
+        <div class="knowledge-q">
+          ❓ ${item.q}
+          ${!checkPremium() && premiumKnowledge.some(p => p.q === item.q) ? '<span class="premium-badge">Premium</span>' : '<span class="free-badge">Безкоштовно</span>'}
+        </div>
+        <div class="knowledge-a">💬 ${item.a.substring(0, 120)}${item.a.length > 120 ? '...' : ''}</div>
+      </div>
+      ${checkPremium() && !freeKnowledge.some(f => f.q === item.q) && !premiumKnowledge.some(p => p.q === item.q) ? `<button class="btn btn-sm btn-ghost" onclick="deleteKnowledge(${idx})" style="margin-left:12px;">🗑️</button>` : ''}
+    </div>
+  `).join('');
+}
+
+function addKnowledge() {
+  if (!checkPremium()) {
+    openModal('premium-modal');
+    return;
+  }
+  const qInput = document.getElementById('new-question');
+  const aInput = document.getElementById('new-answer');
+  const q = qInput.value.trim().toLowerCase();
+  const a = aInput.value.trim();
+  if (!q || !a) { showToast('Введіть і питання, і відповідь'); return; }
+  const customKnowledge = JSON.parse(localStorage.getItem('customKnowledge') || '[]');
+  customKnowledge.unshift({ q, a });
+  localStorage.setItem('customKnowledge', JSON.stringify(customKnowledge));
+  knowledgeBase = [...freeKnowledge, ...premiumKnowledge, ...customKnowledge];
+  qInput.value = '';
+  aInput.value = '';
+  renderKnowledgeList();
+  showToast('✓ AI запам\'ятав нову відповідь');
+}
+
+function deleteKnowledge(idx) {
+  const customKnowledge = JSON.parse(localStorage.getItem('customKnowledge') || '[]');
+  customKnowledge.splice(idx, 1);
+  localStorage.setItem('customKnowledge', JSON.stringify(customKnowledge));
+  knowledgeBase = [...freeKnowledge, ...premiumKnowledge, ...customKnowledge];
+  renderKnowledgeList();
+  showToast('Видалено');
+}
+
+// ========== ПОШУК ВІДПОВІДІ ==========
+function findAnswer(question) {
+  const qLower = question.toLowerCase();
+  
+  // Точне співпадіння
+  const exact = knowledgeBase.find(k => k.q.toLowerCase() === qLower);
+  if (exact) return exact.a;
+  
+  // Ключові слова
+  const keywords = qLower.split(/[\s,?!]+/).filter(w => w.length > 2);
+  let bestMatch = null;
+  let bestScore = 0;
+  
+  for (const item of knowledgeBase) {
+    let score = 0;
+    for (const kw of keywords) {
+      if (item.q.toLowerCase().includes(kw)) score += 2;
+      if (item.a.toLowerCase().includes(kw)) score += 1;
+    }
+    if (score > bestScore && score > 0) {
+      bestScore = score;
+      bestMatch = item;
+    }
+  }
+  
+  if (bestMatch && bestScore >= 2) return bestMatch.a;
+  
+  // Перевірка на Premium-питання
+  const isPremiumQuestion = premiumKnowledge.some(p => p.q.toLowerCase().includes(keywords[0] || ''));
+  if (isPremiumQuestion && !checkPremium()) {
+    return `🔒 Це питання з розділу Premium. Щоб отримати розширену техніку та глибоку відповідь, будь ласка, активуйте Premium доступ. Безкоштовно я можу запропонувати базову техніку заземлення або дихання. Бажаєте спробувати?`;
+  }
+  
+  return `🔓 Я бачу, що ви шукаєте допомогу. Ось базова техніка першої психологічної допомоги:\n\n🌍 Техніка заземлення 5-4-3-2-1:\n• 5 речей, які ви бачите\n• 4 речі, яких торкаєтесь\n• 3 звуки, які чуєте\n• 2 запахи, які відчуваєте\n• 1 смак у роті\n\nЯкщо вам потрібна глибша робота з травмою або розширені техніки — активуйте Premium.`;
+}
+
+// ========== ШВИДКІ ТЕХНІКИ ==========
+function quickTechnique(type) {
+  let response = '';
+  switch(type) {
+    case 'grounding':
+      response = '🌍 Техніка заземлення 5-4-3-2-1:\n\n1️⃣ Знайдіть 5 речей, які ви бачите прямо зараз\n2️⃣ Знайдіть 4 речі, яких можете торкнутися\n3️⃣ Знайдіть 3 звуки, які чуєте\n4️⃣ Знайдіть 2 запахи, які відчуваєте\n5️⃣ Знайдіть 1 смак у роті\n\nРобіть це повільно. Це повертає вас у "тут і зараз".';
+      break;
+    case 'breath':
+      response = '🌬️ Дихання 4-7-8:\n\n• Вдих через ніс — 4 секунди\n• Затримка дихання — 7 секунд\n• Видих через рот — 8 секунд\n\nПовторіть 4-5 разів. Це активує парасимпатичну нервову систему (режим відпочинку).';
+      break;
+    case 'safeplace':
+      response = '🏠 Техніка "Безпечне місце":\n\n1. Заплющіть очі, зробіть кілька глибоких вдихів\n2. Уявіть місце, де ви почуваєтесь у безпеці\n3. Додайте деталі: що бачите? чуєте? відчуваєте?\n4. Знайдіть це відчуття в тілі\n5. Запам\'ятайте його — це ваш внутрішній якір безпеки';
+      break;
+    case 'stop':
+      response = '🛑 STOP-техніка:\n\nS — Stop (Зупиніться. Завмріть на секунду)\nT — Take a breath (Вдихніть глибоко)\nO — Observe (Помітьте, що відбувається в тілі та думках)\nP — Proceed (Продовжуйте, але усвідомлено)\n\nЦе допомагає перервати автоматичну реакцію.';
+      break;
+  }
+  addMessage(response, 'bot');
+}
+
+// ========== ЧАТ ==========
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const question = input.value.trim();
+  if (!question) return;
+  
+  addMessage(question, 'user');
+  input.value = '';
+  
+  setTimeout(() => {
+    const answer = findAnswer(question);
+    addMessage(answer, 'bot');
+  }, 300);
+}
+
+function addMessage(text, sender) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `message ${sender}`;
+  div.innerHTML = `
+    <div class="message-avatar">${sender === 'user' ? '👤' : '🧠'}</div>
+    <div class="message-content">${escapeHtml(text)}</div>
+  `;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML.replace(/\n/g, '<br>');
+}
+
+initKnowledgeBase();
+</script>
+</body>
+</html>
